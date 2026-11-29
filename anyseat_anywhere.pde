@@ -8,6 +8,7 @@ Main program
 // Global Variables
 
 // colours: smaller number = lighter gradient
+// bg: background, fg: foreground, hl: highlight
 color col_bg0 = color(247, 243, 225);
 color col_bg1 = color(248, 242, 214);
 color col_bg2 = color(235, 228, 195);
@@ -17,14 +18,15 @@ color col_fg0 = color(6, 89, 125);
 color col_fg1 = color(4, 69, 97);
 color col_fg2 = color(2, 51, 71);
 color col_fg3 = color(1, 22, 31);
+color col_hl0 = color(122, 182, 207);
+color col_hl1 = color(245, 214, 140);
 
 PFont font;
 
 Classroom room;
 
-Student alhussain = new Student("al-hussain", 1);
-Student jason = new Student("jason", 2);
-Student polina = new Student("polina", 3);
+int entry_hover = -1; // id of the student entry hovered by the mouse, -1 by default
+
 Seat s = new Seat();
 
 // Setup Functions
@@ -36,7 +38,12 @@ void setup() {
     font = createFont("Montserrat.ttf", 11);
     textFont(font);
 
-    jason.assign_seat(s);
+    room = new Classroom();
+
+    room.add_student("al-hussain");
+    room.add_student("jason");
+    room.add_student("polina");
+    room.students.get(1).assign_seat(s);
 }
 
 // Draw Functions
@@ -44,14 +51,12 @@ void setup() {
 void draw() {
     background(col_bg0);
 
-    // room.draw();
+    // room.draw();s
     draw_students_panel();
     draw_info_panel();
     draw_toolbar();
 
-    alhussain.draw();
-    jason.draw();
-    polina.draw();
+    room.draw();
 }
 
 void draw_students_panel() {
