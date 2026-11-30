@@ -73,14 +73,14 @@ static class Arranger {
 
         for (Student st : room.students) {
             for (Preference p : st.preferences) {
-                if (p.target == "Student") {
+                if (p.target.equals("Student")) {
                     dist = PVector.dist(st.seat.position, room.students.get(p.id).seat.position);
-                } else if (p.target == "Landmark") {
+                } else if (p.target.equals("Landmark")) {
                     dist = PVector.dist(st.seat.position, room.landmarks.get(p.id).position);
                 }
-                if (p.type == "near") {
+                if (p.type.equals("near")) {
                     score -= dist; // the greater the distance, the less optimal
-                } else {
+                } else if (p.type.equals("away")) {
                     score += dist; // the greater the distance, the better
                 }
             }

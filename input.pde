@@ -26,7 +26,7 @@ void mouseMoved() {
 }
 
 void mousePressed() {
-    if (student_hover != -1) {
+    if (student_hover != -1) { // clicked on student
         if (selected_student == student_hover) {
             selected_student = -1;
         } else if (selected_student != -1) { // swap two students
@@ -39,7 +39,8 @@ void mousePressed() {
         }
         return;
     }
-    if (seat_hover != -1 && selected_student != -1) {
+    
+    if (seat_hover != -1 && selected_student != -1) { // clicked on seat
         Student st = room.students.get(selected_student);
         Seat se = room.seats.get(seat_hover);
         st.assign_seat(se);
@@ -48,14 +49,17 @@ void mousePressed() {
         return;
     }
 
-    // if no object is being hovered over
-    if (mouseX < 200 && selected_student != -1) { // in students panel
+    if (mouseX < 200 && selected_student != -1) { // clicked on students panel
         Student st = room.students.get(selected_student);
         if (st.seat != null) {
             st.seat.unassign_student();
             st.unassign_seat();
         }
+        selected_student = -1;
+        return;
     }
+
+    // clicked empty space
     selected_student = -1;
 }
 
@@ -64,6 +68,7 @@ void keyPressed() {
         Student st = room.students.get(selected_student);
         if (key == 'a' && st.seat != null) {
             st.toggle_anchor();
+            selected_student = -1;
         }
     }
 }

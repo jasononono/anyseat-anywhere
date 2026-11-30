@@ -31,7 +31,7 @@ class Student {
         this.anchored = false;
 
         textSize(14);
-        this.entry_position = new PVector(10, 60 + this.id*30);
+        this.entry_position = new PVector(10, 70 + this.id*30);
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
     }
 

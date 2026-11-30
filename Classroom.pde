@@ -39,6 +39,12 @@ class Classroom {
         }
     }
 
+    void clear() {
+        this.students.clear();
+        this.seats.clear();
+        this.landmarks.clear();
+    }
+
     void add_student(String name) {
         this.students.add(new Student(name, this.students.size()));
     }

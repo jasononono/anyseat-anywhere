@@ -5,7 +5,7 @@ PlanManager class definition
 */
 
 
-static class PlanManager {
+class PlanManager {
 
 
     // Fields
@@ -14,11 +14,103 @@ static class PlanManager {
 
     // Constructors
 
-
+    PlanManager() {}
 
     // Methods
 
+    void export_data(Classroom room, String file_name) {
+        PrintWriter pw = createWriter(file_name);
 
+        pw.println(room.seats.size());
+        for (Seat se : room.seats) {
+            pw.print(se.position.x);
+            pw.print(',');
+            pw.println(se.position.y);
+        }
+
+        pw.println(room.landmarks.size());
+        for (Landmark l : room.landmarks) {
+            pw.print(l.name);
+            pw.print(',');
+            pw.print(l.position.x);
+            pw.print(',');
+            pw.println(l.position.y);
+        }
+        
+        pw.println(room.students.size());
+        for (Student st : room.students) {
+            pw.print(st.name);
+            pw.print(',');
+            pw.print(st.seat.id);
+            pw.print(',');
+            pw.print(st.anchored);
+            pw.print(',');
+            pw.println(st.preferences.size());
+
+            for (Preference p : st.preferences) {
+                pw.print(p.target);
+                pw.print(',');
+                pw.print(p.type);
+                pw.print(',');
+                pw.println(p.id);
+            }
+        }
+
+        pw.close();
+    }
+
+    void import_data(Classroom room, String file_name) {
+        room.clear();
+
+        String[] lines = loadStrings(file_name);
+        int index = 0;
+        String[] line;
+
+        int num_seats = int(lines[index]);
+        index++;
+        for (int i = 0; i < num_seats; i++) {
+            line = split(lines[index], ',');
+            index++;
+            room.add_seat(int(line[0]), int(line[1]));
+        }
+
+        int num_landmarks = int(lines[index]);
+        index++;
+        for (int i = 0; i < num_landmarks; i++) {
+            line = split(lines[index], ',');
+            index++;
+            room.add_landmark(line[0], int(line[1]), int(line[2]));
+        }
+
+        int num_students = int(lines[index]);
+        int num_preferences;
+        index++;
+        for (int i = 0; i < num_students; i++) {
+            line = split(lines[index], ',');
+            index++;
+            room.add_student(line[0]);
+
+            Student st = room.students.get(room.students.size()-1);
+            Seat se = room.seats.get(int(line[1]));
+            st.assign_seat(se);
+            se.assign_student(st);
+            if (line[2].equals("true")) {
+                st.toggle_anchor();
+            }
+
+            num_preferences = int(line[3]);
+            for (int j = 0; j < num_preferences; j++) {
+                line = split(lines[index], ',');
+                index++;
+                
+                if (line[0].equals("Student")) {
+                    st.preferences.add(new Preference(line[1], room.students.get(int(line[2]))));
+                } else if (line[0].equals("Landmark")) {
+                    st.preferences.add(new Preference(line[1], room.landmarks.get(int(line[2]))));
+                }
+            }
+        }
+    }
 
 
 }

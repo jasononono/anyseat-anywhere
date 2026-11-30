@@ -26,6 +26,7 @@ PFont font;
 PImage lock_img;
 
 Classroom room;
+PlanManager plan_manager = new PlanManager();
 
 String mode = "Student"; // toolbar mode, one of {"Student", "Seat, Landmark"}
 
@@ -56,6 +57,11 @@ void setup() {
     room.add_seat(600, 400);
 
     Arranger.generate(room);
+
+    room.students.get(1).toggle_anchor();
+    plan_manager.export_data(room, "myplan.txt");
+
+    plan_manager.import_data(room, "myplan.txt");
 }
 
 // Draw Functions
@@ -80,7 +86,7 @@ void draw_students_panel() {
 
     textSize(20);
     fill(col_fg0);
-    text("Students", 15, 23);
+    text("Students", 15, 30);
 }
 
 void draw_info_panel() {
