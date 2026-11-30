@@ -12,8 +12,14 @@ The arranger will assign students based on the following principles:
 static class Arranger {
 
 
+    // Fields
+
+    static int MAX_ATTEMPTS = 1000;
+
+    // Methods
+
     // place all unassigned students into seats
-    void generate(Classroom room) {
+    static void generate(Classroom room) {
         IntList available_students = new IntList();
         IntList available_seats = new IntList();
         for (Student st : room.students) {
@@ -32,38 +38,38 @@ static class Arranger {
             return;
         }
 
-        this.shuffle(room, available_students, available_seats);
-        int best_score = this.get_score(room);
-        IntList best_arr; // best arrangement
-        this.save(best_arr);
+        shuffle(room, available_students, available_seats);
+        float best_score = get_score(room);
+        IntList best_arr = new IntList(); // best arrangement
+        save(room, best_arr);
 
-        int score;
-        for (int i = 0; i < 100; i++) {
-            this.shuffle(room, available_students, available_seats);
-            score = this.get_score(room);
+        float score;
+        for (int i = 0; i < MAX_ATTEMPTS; i++) {
+            shuffle(room, available_students, available_seats);
+            score = get_score(room);
             if (score > best_score) {
                 best_score = score;
-                this.save(best_arr);
+                save(room, best_arr);
             }
         }
 
-        this.apply(room, best_arr);
+        apply(room, best_arr);
     }
 
-    void shuffle(Classroom room, IntList available_students, IntList available_seats) {
+    static void shuffle(Classroom room, IntList available_students, IntList available_seats) {
         available_students.shuffle();
         available_seats.shuffle();
         for (int i = 0; i < available_students.size(); i++) {
             Student st = room.students.get(available_students.get(i));
             Seat se = room.seats.get(available_seats.get(i));
-            s.assign_seat(se);
-            se.assign_student(s);
+            st.assign_seat(se);
+            se.assign_student(st);
         }
     }
 
-    int get_score(Classroom room) {
-        int score = 0;
-        int dist;
+    static float get_score(Classroom room) {
+        float score = 0;
+        float dist = 0;
 
         for (Student st : room.students) {
             for (Preference p : st.preferences) {
@@ -84,14 +90,14 @@ static class Arranger {
     }
 
     // temporarily save the current room arrangement by storing each student's seat's id
-    void save(IntList arr) {
+    static void save(Classroom room, IntList arr) {
         arr.clear();
         for (Student st : room.students) {
             arr.append(st.seat.id);
         }
     }
 
-    void apply(Classroom room, IntList arr) {
+    static void apply(Classroom room, IntList arr) {
         for (Student st : room.students) {
             Seat se = room.seats.get(arr.get(st.id));
             st.assign_seat(se);

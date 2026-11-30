@@ -18,17 +18,20 @@ color col_fg0 = color(6, 89, 125);
 color col_fg1 = color(4, 69, 97);
 color col_fg2 = color(2, 51, 71);
 color col_fg3 = color(1, 22, 31);
-color col_hl0 = color(122, 182, 207);
-color col_hl1 = color(245, 214, 140);
+color col_hl0 = color(255, 115, 87);
+color col_hl1 = color(162, 190, 232);
 
 PFont font;
 
+PImage lock_img;
+
 Classroom room;
-Arranger arranger;
 
-int entry_hover = -1; // id of the student entry hovered by the mouse, -1 by default
+String mode = "Student"; // toolbar mode, one of {"Student", "Seat, Landmark"}
 
-Seat s = new Seat();
+int student_hover = -1; // id of the student's entry/nametag hovered by the mouse, -1 by default
+int selected_student = -1; // id of the student selected first by the mouse, -1 by default
+int seat_hover = -1; // id of the seat hovered by the mouse, -1 by default
 
 // Setup Functions
 
@@ -39,15 +42,20 @@ void setup() {
     font = createFont("Montserrat.ttf", 11);
     textFont(font);
 
-    room = new Classroom();
+    lock_img = loadImage("lock.png");
+    lock_img.resize(16, 16);
+
+    room = new Classroom(200, 0, 700, 600);
 
     room.add_student("al-hussain");
     room.add_student("jason");
     room.add_student("polina");
-    room.students.get(1).assign_seat(s);
-    room.students.get(1).toggle_anchor();
 
-    arranger.generate(room);
+    room.add_seat(400, 200);
+    room.add_seat(500, 300);
+    room.add_seat(600, 400);
+
+    Arranger.generate(room);
 }
 
 // Draw Functions

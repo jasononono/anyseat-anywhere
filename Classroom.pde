@@ -9,6 +9,9 @@ class Classroom {
 
 
     // Fields
+
+    PVector origin; // top-left corner of the classroom
+    PVector size;
     
     ArrayList<Student> students;
     ArrayList<Seat> seats;
@@ -16,22 +19,46 @@ class Classroom {
 
     // Constructors
 
-    Classroom() {
-        students = new ArrayList<Student>();
-        seats = new ArrayList<Seat>();
-        landmarks = new ArrayList<Landmark>();
+    Classroom(int x, int y, int w, int h) {
+        this.origin = new PVector(x, y);
+        this.size = new PVector(w, h);
+        
+        this.students = new ArrayList<Student>();
+        this.seats = new ArrayList<Seat>();
+        this.landmarks = new ArrayList<Landmark>();
     }
 
     // Methods
 
     void draw() {
-        for (Student st : students) {
+        for (Seat se : this.seats) {
+            se.draw();
+        }
+        for (Student st : this.students) {
             st.draw();
         }
     }
 
     void add_student(String name) {
-        students.add(new Student(name, students.size()));
+        this.students.add(new Student(name, this.students.size()));
+    }
+
+    void add_seat(int x, int y) {
+        this.seats.add(new Seat(x, y, this.seats.size()));
+    }
+
+    void add_landmark(String name, int x, int y) {
+        this.landmarks.add(new Landmark(name, x, y, this.landmarks.size()));
+    }
+
+    boolean in_bounds(PVector point) {
+        if (point.x < this.origin.x || point.x > this.origin.x + this.size.x) {
+            return false;
+        }
+        if (point.y < this.origin.y || point.y > this.origin.y + this.size.y) {
+            return false;
+        }
+        return true;
     }
 
 

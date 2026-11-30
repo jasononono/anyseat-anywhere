@@ -11,11 +11,11 @@ class Student {
     // Fields
     
     String name;
-    int id; // 0-indexed
+    int id;
     ArrayList<Preference> preferences;
 
     Seat seat; // the seat that this student occupies
-    boolean anchored; // student's location cannot be changed by thte arranger
+    boolean anchored; // whether student's location cannot be changed by the arranger
 
     PVector entry_position;
     float entry_width; // width of the student's entry in the students panel
@@ -38,14 +38,21 @@ class Student {
     // Methods
 
     void draw() {
-        draw_entry();
+        this.draw_entry();
+        if (this.seat != null) {
+            this.draw_nametag();
+        }
     }
 
     // draw the student's entry in the students panel
     void draw_entry() {
+        PVector topleft = new PVector(this.entry_position.x, this.entry_position.y-12);
+
         // bounding rectangle
         if (this.seat == null) {
-            if (entry_hover == this.id) {
+            if (selected_student == this.id) {
+                stroke(col_hl0);
+            } else if (student_hover == this.id) {
                 stroke(col_hl1);
             } else {
                 stroke(col_bg3);
@@ -56,12 +63,12 @@ class Student {
             fill(col_bg3);
         }
         strokeWeight(2);
-        rect(this.entry_position.x, this.entry_position.y-12, this.entry_width, 24);
+        rect(topleft.x, topleft.y, this.entry_width, 24);
 
         // id number
         fill(col_bg4);
         textAlign(CENTER, CENTER);
-        text(nf(this.id+1), this.entry_position.x+12, this.entry_position.y);
+        text(nf(this.id+1), topleft.x+12, this.entry_position.y);
 
         // name label
         if (this.seat == null) {
@@ -70,11 +77,47 @@ class Student {
             fill(col_bg4);
         }
         textAlign(LEFT, CENTER);
-        text(this.name, this.entry_position.x+24, this.entry_position.y);
+        text(this.name, topleft.x+24, this.entry_position.y);
     }
 
-    void assign_seat(Seat s) {
-        this.seat = s;
+    // draw the student's seated nametag on the classroom screen
+    void draw_nametag() {
+        PVector topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-12);
+
+        // bounding rectangle
+        if (selected_student == this.id) {
+            stroke(col_hl0);
+        } else if (student_hover == this.id) {
+            stroke(col_hl1);
+        } else {
+            stroke(col_bg3);
+        }
+        fill(col_bg2);
+        strokeWeight(2);
+        rect(topleft.x, topleft.y, this.entry_width, 24);
+
+        // id number
+        fill(col_bg4);
+        textAlign(CENTER, CENTER);
+        text(nf(this.id+1), topleft.x+12, this.seat.position.y);
+
+        // name label
+        if (this.seat == null) {
+            fill(col_fg0);
+        } else {
+            fill(col_bg4);
+        }
+        textAlign(LEFT, CENTER);
+        text(this.name, topleft.x+24, this.seat.position.y);
+
+        // anchor icon
+        if (this.anchored) {
+            image(lock_img, topleft.x + this.entry_width-10, topleft.y+24-10);
+        }
+    }
+
+    void assign_seat(Seat se) {
+        this.seat = se;
     }
 
     void unassign_seat() {
@@ -93,12 +136,18 @@ class Student {
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
     }
 
-    // checks whether a point touches the student's entry
-    boolean touching_entry(PVector point) {
-        if (point.x < this.entry_position.x || point.x > this.entry_position.x + this.entry_width) {
+    // checks whether a point touches the student's entry/nametag
+    boolean touching(PVector point) {
+        PVector topleft;
+        if (this.seat == null) {
+            topleft = new PVector(this.entry_position.x, this.entry_position.y-12);
+        } else {
+            topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-12);
+        }
+        if (point.x < topleft.x || point.x > topleft.x + this.entry_width) {
             return false;
         }
-        if (point.y < this.entry_position.y-12 || point.y > this.entry_position.y+12) {
+        if (point.y < topleft.y || point.y > topleft.y+24) {
             return false;
         }
         return true;
