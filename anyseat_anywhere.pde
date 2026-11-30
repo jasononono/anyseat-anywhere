@@ -24,6 +24,7 @@ color col_hl1 = color(245, 214, 140);
 PFont font;
 
 Classroom room;
+Arranger arranger;
 
 int entry_hover = -1; // id of the student entry hovered by the mouse, -1 by default
 
@@ -44,6 +45,9 @@ void setup() {
     room.add_student("jason");
     room.add_student("polina");
     room.students.get(1).assign_seat(s);
+    room.students.get(1).toggle_anchor();
+
+    arranger.generate(room);
 }
 
 // Draw Functions

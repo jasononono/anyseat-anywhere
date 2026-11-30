@@ -15,6 +15,7 @@ class Student {
     ArrayList<Preference> preferences;
 
     Seat seat; // the seat that this student occupies
+    boolean anchored; // student's location cannot be changed by thte arranger
 
     PVector entry_position;
     float entry_width; // width of the student's entry in the students panel
@@ -27,6 +28,7 @@ class Student {
         this.preferences = new ArrayList<Preference>();
 
         this.seat = null; // no assigned seat
+        this.anchored = false;
 
         textSize(14);
         this.entry_position = new PVector(10, 30 + this.id*30);
@@ -77,6 +79,11 @@ class Student {
 
     void unassign_seat() {
         this.seat = null;
+        this.anchored = false;
+    }
+
+    void toggle_anchor() {
+        this.anchored = !this.anchored;
     }
     
     // set name and recalculate entry width

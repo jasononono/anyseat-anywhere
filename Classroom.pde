@@ -11,18 +11,22 @@ class Classroom {
     // Fields
     
     ArrayList<Student> students;
+    ArrayList<Seat> seats;
+    ArrayList<Landmark> landmarks;
 
     // Constructors
 
     Classroom() {
         students = new ArrayList<Student>();
+        seats = new ArrayList<Seat>();
+        landmarks = new ArrayList<Landmark>();
     }
 
     // Methods
 
     void draw() {
-        for (Student s : students) {
-            s.draw();
+        for (Student st : students) {
+            st.draw();
         }
     }
 
