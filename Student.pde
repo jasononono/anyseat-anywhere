@@ -31,7 +31,7 @@ class Student {
         this.anchored = false;
 
         textSize(14);
-        this.entry_position = new PVector(10, 30 + this.id*30);
+        this.entry_position = new PVector(10, 60 + this.id*30);
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
     }
 
@@ -66,6 +66,7 @@ class Student {
         rect(topleft.x, topleft.y, this.entry_width, 24);
 
         // id number
+        textSize(14);
         fill(col_bg4);
         textAlign(CENTER, CENTER);
         text(nf(this.id+1), topleft.x+12, this.entry_position.y);
@@ -97,16 +98,13 @@ class Student {
         rect(topleft.x, topleft.y, this.entry_width, 24);
 
         // id number
+        textSize(14);
         fill(col_bg4);
         textAlign(CENTER, CENTER);
         text(nf(this.id+1), topleft.x+12, this.seat.position.y);
 
         // name label
-        if (this.seat == null) {
-            fill(col_fg0);
-        } else {
-            fill(col_bg4);
-        }
+        fill(col_fg0);
         textAlign(LEFT, CENTER);
         text(this.name, topleft.x+24, this.seat.position.y);
 

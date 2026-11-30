@@ -77,6 +77,10 @@ void draw_students_panel() {
     rect(0, 0, 200, 600);
     fill(col_bg1);
     rect(0, 0, 197, 600);
+
+    textSize(20);
+    fill(col_fg0);
+    text("Students", 15, 23);
 }
 
 void draw_info_panel() {
