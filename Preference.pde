@@ -25,7 +25,7 @@ class Preference {
     Preference(String t, Landmark l) {
         this.target = "Landmark";
         this.type = t;
-        // this.id = l.id;
+        this.id = l.id;
     }
 
     // Methods

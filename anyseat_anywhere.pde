@@ -5,6 +5,9 @@ Main program
 */
 
 
+import g4p_controls.*;
+
+
 // Global Variables
 
 // colours: smaller number = lighter gradient
@@ -37,7 +40,7 @@ int seat_hover = -1; // id of the seat hovered by the mouse, -1 by default
 // Setup Functions
 
 void setup() {
-    size(1200, 600);
+    size(1200, 900);
     frameRate(120);
 
     font = createFont("Montserrat.ttf", 11);
@@ -61,7 +64,7 @@ void setup() {
     room.students.get(1).toggle_anchor();
     plan_manager.export_data(room, "myplan.txt");
 
-    plan_manager.import_data(room, "myplan.txt");
+    // plan_manager.import_data(room, "myplan.txt");
 }
 
 // Draw Functions

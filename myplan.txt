@@ -4,6 +4,6 @@
 600.0,400.0
 0
 3
-al-hussain,2,false,0
-jason,0,true,0
-polina,1,false,0
+al-hussain,1,false,0
+jason,2,true,0
+polina,0,false,0
