@@ -25,15 +25,15 @@ class Landmark {
     //Methods
 
     void draw() {
-        fill(255, 210, 100);
-        stroke(0);
+        fill(col_red0);
+        stroke(col_red1);
         strokeWeight(2);
-        circle(this.position.x, this.position.y, 25);
+        circle(this.position.x, this.position.y, 16);
 
-        fill(0);
+        fill(col_fg1);
         textAlign(CENTER);
-        text(this.name, this.position.x, this.position.y + 20);
-        textAlign(LEFT);
+        textSize(12);
+        text(this.name, this.position.x, this.position.y + 22);
     }
 
     

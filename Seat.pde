@@ -28,9 +28,9 @@ class Seat {
 
     void draw() {
         if (seat_hover == this.id && selected_student != -1) {
-            stroke(col_hl0);
+            stroke(col_red0);
         } else if (seat_hover == this.id) {
-            stroke(col_hl1);
+            stroke(col_blu0);
         } else {
             stroke(col_bg4);
         }

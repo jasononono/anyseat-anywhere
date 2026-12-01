@@ -55,9 +55,9 @@ class Student {
         // bounding rectangle
         if (this.seat == null) {
             if (selected_student == this.id) {
-                stroke(col_hl0);
+                stroke(col_red0);
             } else if (student_hover == this.id) {
-                stroke(col_hl1);
+                stroke(col_blu0);
             } else {
                 stroke(col_bg3);
             }
@@ -91,9 +91,9 @@ class Student {
 
         // bounding rectangle
         if (selected_student == this.id) {
-            stroke(col_hl0);
+            stroke(col_red0);
         } else if (student_hover == this.id) {
-            stroke(col_hl1);
+            stroke(col_blu0);
         } else {
             stroke(col_bg3);
         }

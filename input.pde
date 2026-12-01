@@ -70,5 +70,6 @@ void keyPressed() {
             st.toggle_anchor();
             selected_student = -1;
         }
+        return;
     }
 }

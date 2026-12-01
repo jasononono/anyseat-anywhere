@@ -11,7 +11,7 @@ import g4p_controls.*;
 // Global Variables
 
 // colours: smaller number = lighter gradient
-// bg: background, fg: foreground, hl: highlight
+// bg: background (sand yellow), fg: foreground (navy blue)
 color col_bg0 = color(247, 243, 225);
 color col_bg1 = color(248, 242, 214);
 color col_bg2 = color(235, 228, 195);
@@ -21,8 +21,9 @@ color col_fg0 = color(6, 89, 125);
 color col_fg1 = color(4, 69, 97);
 color col_fg2 = color(2, 51, 71);
 color col_fg3 = color(1, 22, 31);
-color col_hl0 = color(255, 115, 87);
-color col_hl1 = color(162, 190, 232);
+color col_red0 = color(255, 115, 87);
+color col_red1 = color(219, 84, 57);
+color col_blu0 = color(162, 190, 232);
 
 PFont font;
 
