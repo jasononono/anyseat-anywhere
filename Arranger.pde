@@ -9,17 +9,23 @@ The arranger will assign students based on the following principles:
 */
 
 
-static class Arranger {
+class Arranger {
 
 
     // Fields
 
-    static int MAX_ATTEMPTS = 1000;
+    int max_attempts;
+    
+    // Constructors
+    
+    Arranger(int m) {
+        this.max_attempts = m; 
+    }
 
     // Methods
 
     // place all unassigned students into seats
-    static void generate(Classroom room) {
+    void generate(Classroom room) {
         IntList available_students = new IntList();
         IntList available_seats = new IntList();
         for (Student st : room.students) {
@@ -35,7 +41,7 @@ static class Arranger {
 
         // check if there are enough seats
         if (available_students.size() > available_seats.size()) {
-            println("Not enough seats");
+            dialogue.show("There aren't enough seats for all students.");
             return;
         }
 
@@ -45,7 +51,7 @@ static class Arranger {
         save(room, best_arr);
 
         float score;
-        for (int i = 0; i < MAX_ATTEMPTS; i++) {
+        for (int i = 0; i < this.max_attempts; i++) {
             shuffle(room, available_students, available_seats);
             score = get_score(room);
             if (score > best_score) {
@@ -57,7 +63,7 @@ static class Arranger {
         apply(room, best_arr);
     }
 
-    static void shuffle(Classroom room, IntList available_students, IntList available_seats) {
+    void shuffle(Classroom room, IntList available_students, IntList available_seats) {
         available_students.shuffle();
         available_seats.shuffle();
 
@@ -78,7 +84,7 @@ static class Arranger {
         }
     }
 
-    static float get_score(Classroom room) {
+    float get_score(Classroom room) {
         float score = 0;
         float dist = 0;
 
@@ -101,14 +107,14 @@ static class Arranger {
     }
 
     // temporarily save the current room arrangement by storing each student's seat's id
-    static void save(Classroom room, IntList arr) {
+    void save(Classroom room, IntList arr) {
         arr.clear();
         for (Student st : room.students) {
             arr.append(st.seat.id);
         }
     }
 
-    static void apply(Classroom room, IntList arr) {
+    void apply(Classroom room, IntList arr) {
         for (Student st : room.students) {
             Seat se = room.seats.get(arr.get(st.id));
             st.assign_seat(se);

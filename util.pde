@@ -36,6 +36,7 @@ String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFG
 
 boolean valid_file(String file_name) {
     if (file_name.length() == 0) {
+        dialogue.show("Please provide a file name.");
         return false;
     }
     
@@ -44,6 +45,7 @@ boolean valid_file(String file_name) {
     for (int i = 0; i < file_name.length(); i++) {
         c = file_name.charAt(i);
         if (VALID_FILE_SYMBOLS.indexOf(c) == -1) {
+            dialogue.show("The file name contains invalid characters.");
             return false;
         }
     } 

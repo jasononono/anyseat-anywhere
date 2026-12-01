@@ -15,60 +15,36 @@
  */
 
 public void load_plan_clicked(GButton source, GEvent event) { //_CODE_:load_plan_button:614249:
-  String file_name = load_plan_entry.getText();
-  if (!valid_file(file_name)) {
-    return;
-  }
-  plan_manager.import_data(room, file_name);
+  plan_manager.import_data(room, load_plan_entry.getText());
 } //_CODE_:load_plan_button:614249:
 
-public void load_plan_event(GTextField source, GEvent event) { //_CODE_:load_plan_entry:687356:
-  
-} //_CODE_:load_plan_entry:687356:
-
 public void save_plan_clicked(GButton source, GEvent event) { //_CODE_:save_plan_button:556429:
-  String file_name = save_plan_entry.getText();
-  if(!valid_file(file_name)) {
-    return;
-  }
-  plan_manager.export_data(room, file_name);
+  plan_manager.export_data(room, save_plan_entry.getText());
 } //_CODE_:save_plan_button:556429:
 
-public void save_plan_event(GTextField source, GEvent event) { //_CODE_:save_plan_entry:297903:
-  
-} //_CODE_:save_plan_entry:297903:
-
 public void screenshot_clicked(GButton source, GEvent event) { //_CODE_:screenshot_button:914232:
-  
+  //planManager.screenshot(room, screenshot_entry.getText());
 } //_CODE_:screenshot_button:914232:
 
 public void attendance_clicked(GButton source, GEvent event) { //_CODE_:attendance_button:922540:
-  attendance.snapshot(room);
+  attendance.snapshot(room, attendance_entry.getText());
 } //_CODE_:attendance_button:922540:
 
-public void attendance_event(GTextField source, GEvent event) { //_CODE_:attendance_entry:591378:
-  
-} //_CODE_:attendance_entry:591378:
-
 public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_button:653003:
-  Arranger.generate(room);
+  arranger.generate(room);
 } //_CODE_:arrange_button:653003:
 
 public void load_names_clicked(GButton source, GEvent event) { //_CODE_:load_names_button:953999:
-  
+  //room.load_student_names(load_names_entry.getText());
 } //_CODE_:load_names_button:953999:
 
 public void load_layout_clicked(GButton source, GEvent event) { //_CODE_:load_layout_button:376224:
-  
+  //room.load_layout(load_layout_entry.getText());
 } //_CODE_:load_layout_button:376224:
 
-public void load_name_event(GTextField source, GEvent event) { //_CODE_:load_name_entry:833344:
-  
-} //_CODE_:load_name_entry:833344:
-
-public void load_layout_event(GTextField source, GEvent event) { //_CODE_:load_layout_entry:322741:
-  
-} //_CODE_:load_layout_entry:322741:
+public void ok_clicked(GButton source, GEvent event) { //_CODE_:ok_button:567272:
+  dialogue.hide();
+} //_CODE_:ok_button:567272:
 
 
 
@@ -89,33 +65,30 @@ public void createGUI(){
   load_plan_entry = new GTextField(this, 640, 645, 120, 30, G4P.SCROLLBARS_NONE);
   load_plan_entry.setPromptText("File name");
   load_plan_entry.setOpaque(true);
-  load_plan_entry.addEventHandler(this, "load_plan_event");
   save_plan_button = new GButton(this, 500, 680, 120, 30);
-  save_plan_button.setText("Save plan to ...");
+  save_plan_button.setText("Save plan as ...");
   save_plan_button.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   save_plan_button.addEventHandler(this, "save_plan_clicked");
   save_plan_entry = new GTextField(this, 625, 680, 120, 30, G4P.SCROLLBARS_NONE);
   save_plan_entry.setPromptText("File name");
   save_plan_entry.setOpaque(true);
-  save_plan_entry.addEventHandler(this, "save_plan_event");
-  screenshot_button = new GButton(this, 500, 715, 125, 30);
-  screenshot_button.setText("Take screenshot");
+  screenshot_button = new GButton(this, 500, 715, 160, 30);
+  screenshot_button.setText("Save screenshot as ...");
   screenshot_button.setLocalColorScheme(GCScheme.BLUE_SCHEME);
   screenshot_button.addEventHandler(this, "screenshot_clicked");
   label1 = new GLabel(this, 500, 615, 140, 20);
   label1.setText("Import and Export");
   label1.setOpaque(false);
-  attendance_button = new GButton(this, 780, 645, 170, 30);
+  attendance_button = new GButton(this, 805, 645, 170, 30);
   attendance_button.setText("Record attendance to ...");
   attendance_button.setLocalColorScheme(GCScheme.CYAN_SCHEME);
   attendance_button.addEventHandler(this, "attendance_clicked");
-  label2 = new GLabel(this, 780, 615, 140, 20);
+  label2 = new GLabel(this, 805, 615, 140, 20);
   label2.setText("Attendance");
   label2.setOpaque(false);
-  attendance_entry = new GTextField(this, 955, 645, 120, 30, G4P.SCROLLBARS_NONE);
+  attendance_entry = new GTextField(this, 980, 645, 120, 30, G4P.SCROLLBARS_NONE);
   attendance_entry.setPromptText("File name");
   attendance_entry.setOpaque(true);
-  attendance_entry.addEventHandler(this, "attendance_event");
   label3 = new GLabel(this, 210, 615, 160, 20);
   label3.setText("Classroom controls");
   label3.setOpaque(false);
@@ -129,14 +102,29 @@ public void createGUI(){
   load_layout_button = new GButton(this, 210, 715, 145, 30);
   load_layout_button.setText("Load layout from ...");
   load_layout_button.addEventHandler(this, "load_layout_clicked");
-  load_name_entry = new GTextField(this, 360, 680, 120, 30, G4P.SCROLLBARS_NONE);
-  load_name_entry.setPromptText("File name");
-  load_name_entry.setOpaque(true);
-  load_name_entry.addEventHandler(this, "load_name_event");
+  load_names_entry = new GTextField(this, 360, 680, 120, 30, G4P.SCROLLBARS_NONE);
+  load_names_entry.setPromptText("File name");
+  load_names_entry.setOpaque(true);
   load_layout_entry = new GTextField(this, 360, 715, 120, 30, G4P.SCROLLBARS_NONE);
   load_layout_entry.setPromptText("File name");
   load_layout_entry.setOpaque(true);
-  load_layout_entry.addEventHandler(this, "load_layout_event");
+  screenshot_entry = new GTextField(this, 665, 715, 120, 30, G4P.SCROLLBARS_NONE);
+  screenshot_entry.setPromptText("File name");
+  screenshot_entry.setOpaque(true);
+  dialogue_box = new GPanel(this, 480, 340, 240, 120, "Dialogue");
+  dialogue_box.setCollapsible(false);
+  dialogue_box.setText("Dialogue");
+  dialogue_box.setOpaque(true);
+  dialogue_label = new GLabel(this, 7, 25, 225, 50);
+  dialogue_label.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
+  dialogue_label.setText("Something went wrong.");
+  dialogue_label.setLocalColorScheme(GCScheme.ORANGE_SCHEME);
+  dialogue_label.setOpaque(false);
+  ok_button = new GButton(this, 80, 83, 80, 30);
+  ok_button.setText("OK");
+  ok_button.addEventHandler(this, "ok_clicked");
+  dialogue_box.addControl(dialogue_label);
+  dialogue_box.addControl(ok_button);
 }
 
 // Variable declarations 
@@ -154,5 +142,9 @@ GLabel label3;
 GButton arrange_button; 
 GButton load_names_button; 
 GButton load_layout_button; 
-GTextField load_name_entry; 
+GTextField load_names_entry; 
 GTextField load_layout_entry; 
+GTextField screenshot_entry; 
+GPanel dialogue_box; 
+GLabel dialogue_label; 
+GButton ok_button; 

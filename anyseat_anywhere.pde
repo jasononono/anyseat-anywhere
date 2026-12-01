@@ -29,8 +29,10 @@ PFont font;
 PImage lock_img;
 
 Classroom room;
-PlanManager plan_manager = new PlanManager();
-Attendance attendance = new Attendance();
+Arranger arranger;
+PlanManager plan_manager;
+Attendance attendance;
+Dialogue dialogue;
 
 String mode = "Student"; // toolbar mode, one of {"Student", "Seat, Landmark"}
 
@@ -49,8 +51,14 @@ void setup() {
 
     lock_img = loadImage("lock.png");
     lock_img.resize(16, 16);
+    
+    createGUI();
 
     room = new Classroom(200, 0, 700, 550);
+    arranger = new Arranger(1000);
+    plan_manager = new PlanManager();
+    attendance = new Attendance();
+    dialogue = new Dialogue();
 
     room.add_student("al-hussain");
     room.add_student("jason");
@@ -70,9 +78,6 @@ void setup() {
 
     room.students.get(0).preferences.add(new Preference("away", room.landmarks.get(0)));
 
-    attendance.snapshot(room);
-
-    createGUI();
 }
 
 // Draw Functions
@@ -84,7 +89,8 @@ void draw() {
     draw_info_panel();
     draw_toolbar();
     draw_gui();
-
+    
+    dialogue.draw();
     room.draw();
 }
 
@@ -124,5 +130,5 @@ void draw_gui() {
     stroke(col_bg3);
     strokeWeight(3);
     line(490, 615, 490, 750);
-    line(770, 615, 770, 750);
+    line(795, 615, 795, 750);
 }
