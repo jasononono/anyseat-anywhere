@@ -71,7 +71,7 @@ class PlanManager {
         for (int i = 0; i < num_seats; i++) {
             line = split(lines[index], ',');
             index++;
-            room.add_seat(int(line[0]), int(line[1]));
+            room.add_seat(float(line[0]), float(line[1]));
         }
 
         int num_landmarks = int(lines[index]);
@@ -79,7 +79,7 @@ class PlanManager {
         for (int i = 0; i < num_landmarks; i++) {
             line = split(lines[index], ',');
             index++;
-            room.add_landmark(line[0], int(line[1]), int(line[2]));
+            room.add_landmark(line[0], float(line[1]), float(line[2]));
         }
 
         int num_students = int(lines[index]);

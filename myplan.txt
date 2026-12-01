@@ -11,7 +11,7 @@
 1
 whiteboard,400.0,200.0
 3
-al-hussain,6,false,1
+al-hussain,8,false,1
 Landmark,away,0
-jason,7,false,0
-polina,2,false,0
+jason,4,false,0
+polina,5,false,0
