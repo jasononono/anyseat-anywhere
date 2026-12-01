@@ -39,15 +39,15 @@ public void save_plan_event(GTextField source, GEvent event) { //_CODE_:save_pla
 } //_CODE_:save_plan_entry:297903:
 
 public void screenshot_clicked(GButton source, GEvent event) { //_CODE_:screenshot_button:914232:
-  println("screenshot_button - GButton >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:screenshot_button:914232:
 
 public void attendance_clicked(GButton source, GEvent event) { //_CODE_:attendance_button:922540:
-  println("attendance_button - GButton >> GEvent." + event + " @ " + millis());
+  attendance.snapshot(room);
 } //_CODE_:attendance_button:922540:
 
 public void attendance_event(GTextField source, GEvent event) { //_CODE_:attendance_entry:591378:
-  println("attendance_entry - GTextField >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:attendance_entry:591378:
 
 public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_button:653003:
@@ -55,19 +55,19 @@ public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_but
 } //_CODE_:arrange_button:653003:
 
 public void load_names_clicked(GButton source, GEvent event) { //_CODE_:load_names_button:953999:
-  println("button2 - GButton >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:load_names_button:953999:
 
 public void load_layout_clicked(GButton source, GEvent event) { //_CODE_:load_layout_button:376224:
-  println("load_image_button - GButton >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:load_layout_button:376224:
 
 public void load_name_event(GTextField source, GEvent event) { //_CODE_:load_name_entry:833344:
-  println("load_name_entry - GTextField >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:load_name_entry:833344:
 
 public void load_layout_event(GTextField source, GEvent event) { //_CODE_:load_layout_entry:322741:
-  println("textfield1 - GTextField >> GEvent." + event + " @ " + millis());
+  
 } //_CODE_:load_layout_entry:322741:
 
 

@@ -60,6 +60,16 @@ static class Arranger {
     static void shuffle(Classroom room, IntList available_students, IntList available_seats) {
         available_students.shuffle();
         available_seats.shuffle();
+
+        // unseat all unanchored students
+        for (Student st : room.students) {
+            if (st.seat != null && !st.anchored) {
+                st.seat.unassign_student();
+                st.unassign_seat();
+            }
+        }
+
+        // rearrange
         for (int i = 0; i < available_students.size(); i++) {
             Student st = room.students.get(available_students.get(i));
             Seat se = room.seats.get(available_seats.get(i));
