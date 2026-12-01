@@ -28,11 +28,12 @@ static class Arranger {
             }
         }
         for (Seat se : room.seats) {
-            if (se.student == null) {
+            if (se.student == null || !se.student.anchored) {
                 available_seats.append(se.id);
             }
         }
 
+        // check if there are enough seats
         if (available_students.size() > available_seats.size()) {
             println("Not enough seats");
             return;

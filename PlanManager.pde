@@ -41,7 +41,7 @@ class PlanManager {
         for (Student st : room.students) {
             pw.print(st.name);
             pw.print(',');
-            pw.print(st.seat.id);
+            pw.print(st.seat != null ? st.seat.id : -1);
             pw.print(',');
             pw.print(st.anchored);
             pw.print(',');
@@ -91,9 +91,11 @@ class PlanManager {
             room.add_student(line[0]);
 
             Student st = room.students.get(room.students.size()-1);
-            Seat se = room.seats.get(int(line[1]));
-            st.assign_seat(se);
-            se.assign_student(st);
+            if (int(line[1]) != -1) {
+                Seat se = room.seats.get(int(line[1]));
+                st.assign_seat(se);
+                se.assign_student(st);
+            }
             if (line[2].equals("true")) {
                 st.toggle_anchor();
             }

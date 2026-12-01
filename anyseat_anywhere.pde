@@ -30,6 +30,7 @@ PImage lock_img;
 
 Classroom room;
 PlanManager plan_manager = new PlanManager();
+Attendance attendance = new Attendance();
 
 String mode = "Student"; // toolbar mode, one of {"Student", "Seat, Landmark"}
 
@@ -69,12 +70,7 @@ void setup() {
 
     room.students.get(0).preferences.add(new Preference("away", room.landmarks.get(0)));
 
-    Arranger.generate(room);
-
-    // room.students.get(1).toggle_anchor();
-    plan_manager.export_data(room, "myplan.txt");
-
-    // plan_manager.import_data(room, "myplan.txt");
+    attendance.snapshot(room);
 
     createGUI();
 }
@@ -107,9 +103,9 @@ void draw_students_panel() {
 void draw_info_panel() {
     noStroke();
     fill(col_bg2);
-    rect(900, 0, 300, 800);
+    rect(900, 0, 300, 600);
     fill(col_bg1);
-    rect(903, 0, 303, 800);
+    rect(903, 0, 303, 600);
 }
 
 void draw_toolbar() {
@@ -121,7 +117,12 @@ void draw_toolbar() {
 
 void draw_gui() {
     fill(col_bg2);
-    rect(200, 600, 700, 200);
+    rect(200, 600, 1000, 200);
     fill(col_bg1);
-    rect(200, 603, 700, 200);
+    rect(200, 603, 1000, 200);
+
+    stroke(col_bg3);
+    strokeWeight(3);
+    line(490, 615, 490, 750);
+    line(770, 615, 770, 750);
 }

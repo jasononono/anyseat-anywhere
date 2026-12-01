@@ -51,7 +51,7 @@ public void attendance_event(GTextField source, GEvent event) { //_CODE_:attenda
 } //_CODE_:attendance_entry:591378:
 
 public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_button:653003:
-  println("button1 - GButton >> GEvent." + event + " @ " + millis());
+  Arranger.generate(room);
 } //_CODE_:arrange_button:653003:
 
 public void load_names_clicked(GButton source, GEvent event) { //_CODE_:load_names_button:953999:
