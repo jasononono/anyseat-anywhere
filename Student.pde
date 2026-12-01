@@ -20,6 +20,8 @@ class Student {
     PVector entry_position;
     float entry_width; // width of the student's entry in the students panel
 
+    String attendance; // in {"Present", "Absent"}
+
     // Constructors
 
     Student(String n, int i) {
@@ -33,6 +35,8 @@ class Student {
         textSize(14);
         this.entry_position = new PVector(10, 70 + this.id*30);
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
+
+        this.attendance = "Present";
     }
 
     // Methods

@@ -27,8 +27,9 @@ public void createGUI(){
   G4P.setGlobalColorScheme(GCScheme.BLUE_SCHEME);
   G4P.setMouseOverEnabled(false);
   surface.setTitle("Sketch Window");
-  button1 = new GButton(this, 210, 650, 121, 30);
+  button1 = new GButton(this, 210, 610, 121, 30);
   button1.setText("Load plan from ...");
+  button1.setLocalColorScheme(GCScheme.GOLD_SCHEME);
   button1.addEventHandler(this, "button1_click1");
 }
 

@@ -31,13 +31,17 @@ class Classroom {
     // Methods
 
     void draw() {
+        for (Landmark lm : this.landmarks) {
+            lm.draw();
+        }
         for (Seat se : this.seats) {
             se.draw();
         }
         for (Student st : this.students) {
             st.draw();
         }
-    }
+    } 
+
 
     void clear() {
         this.students.clear();

@@ -16,16 +16,16 @@ class Preference {
 
     // Constructors
 
-    Preference(String t, Student s) {
+    Preference(String t, Student st) {
         this.target = "Student";
         this.type = t;
-        this.id = s.id;
+        this.id = st.id;
     }
 
-    Preference(String t, Landmark l) {
+    Preference(String t, Landmark lm) {
         this.target = "Landmark";
         this.type = t;
-        this.id = l.id;
+        this.id = lm.id;
     }
 
     // Methods

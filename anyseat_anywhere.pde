@@ -40,7 +40,7 @@ int seat_hover = -1; // id of the seat hovered by the mouse, -1 by default
 // Setup Functions
 
 void setup() {
-    size(1200, 900);
+    size(1200, 800);
     frameRate(120);
 
     font = createFont("Montserrat.ttf", 11);
@@ -49,22 +49,34 @@ void setup() {
     lock_img = loadImage("lock.png");
     lock_img.resize(16, 16);
 
-    room = new Classroom(200, 0, 700, 600);
+    room = new Classroom(200, 0, 700, 550);
 
     room.add_student("al-hussain");
     room.add_student("jason");
     room.add_student("polina");
 
-    room.add_seat(400, 200);
+    room.add_seat(500, 100);
+    room.add_seat(500, 200);
     room.add_seat(500, 300);
-    room.add_seat(600, 400);
+    room.add_seat(600, 100);
+    room.add_seat(600, 200);
+    room.add_seat(600, 300);
+    room.add_seat(700, 100);
+    room.add_seat(700, 200);
+    room.add_seat(700, 300);
+
+    room.add_landmark("whiteboard", 400, 200);
+
+    room.students.get(0).preferences.add(new Preference("away", room.landmarks.get(0)));
 
     Arranger.generate(room);
 
-    room.students.get(1).toggle_anchor();
+    // room.students.get(1).toggle_anchor();
     plan_manager.export_data(room, "myplan.txt");
 
     // plan_manager.import_data(room, "myplan.txt");
+
+    createGUI();
 }
 
 // Draw Functions
@@ -72,10 +84,10 @@ void setup() {
 void draw() {
     background(col_bg0);
 
-    // room.draw();s
     draw_students_panel();
     draw_info_panel();
     draw_toolbar();
+    draw_gui();
 
     room.draw();
 }
@@ -83,9 +95,9 @@ void draw() {
 void draw_students_panel() {
     noStroke();
     fill(col_bg2);
-    rect(0, 0, 200, 600);
+    rect(0, 0, 200, 800);
     fill(col_bg1);
-    rect(0, 0, 197, 600);
+    rect(0, 0, 197, 800);
 
     textSize(20);
     fill(col_fg0);
@@ -95,9 +107,9 @@ void draw_students_panel() {
 void draw_info_panel() {
     noStroke();
     fill(col_bg2);
-    rect(900, 0, 300, 600);
+    rect(900, 0, 300, 800);
     fill(col_bg1);
-    rect(903, 0, 303, 600);
+    rect(903, 0, 303, 800);
 }
 
 void draw_toolbar() {
@@ -105,4 +117,11 @@ void draw_toolbar() {
     rect(200, 550, 700, 50);
     fill(col_bg1);
     rect(200, 553, 700, 50);
+}
+
+void draw_gui() {
+    fill(col_bg2);
+    rect(200, 600, 700, 200);
+    fill(col_bg1);
+    rect(200, 603, 700, 200);
 }

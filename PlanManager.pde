@@ -29,12 +29,12 @@ class PlanManager {
         }
 
         pw.println(room.landmarks.size());
-        for (Landmark l : room.landmarks) {
-            pw.print(l.name);
+        for (Landmark lm : room.landmarks) {
+            pw.print(lm.name);
             pw.print(',');
-            pw.print(l.position.x);
+            pw.print(lm.position.x);
             pw.print(',');
-            pw.println(l.position.y);
+            pw.println(lm.position.y);
         }
         
         pw.println(room.students.size());
