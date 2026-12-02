@@ -23,7 +23,9 @@ color col_fg2 = color(2, 51, 71);
 color col_fg3 = color(1, 22, 31);
 color col_red0 = color(255, 115, 87);
 color col_red1 = color(219, 84, 57);
-color col_blu0 = color(162, 190, 232);
+color col_blue0 = color(162, 190, 232);
+color col_green0 = color(99, 227, 91);
+color col_yellow0 = color(235, 215, 103);
 
 PFont font;
 

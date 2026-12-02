@@ -70,6 +70,16 @@ class Classroom {
         }
         return true;
     }
+    
+    // unseat all unanchored students
+    void unseat_students() {
+        for (Student st : room.students) {
+            if (st.seat != null && !st.anchored) {
+                st.seat.unassign_student();
+                st.unassign_seat();
+            }
+        }
+    }
 
 
 }

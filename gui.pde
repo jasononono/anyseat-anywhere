@@ -46,6 +46,10 @@ public void ok_clicked(GButton source, GEvent event) { //_CODE_:ok_button:567272
   dialogue.hide();
 } //_CODE_:ok_button:567272:
 
+public void unseat_clicked(GButton source, GEvent event) { //_CODE_:unseat_button:354649:
+  room.unseat_students();
+} //_CODE_:unseat_button:354649:
+
 
 
 // Create all the GUI controls. 
@@ -125,6 +129,10 @@ public void createGUI(){
   ok_button.addEventHandler(this, "ok_clicked");
   dialogue_box.addControl(dialogue_label);
   dialogue_box.addControl(ok_button);
+  unseat_button = new GButton(this, 325, 645, 130, 30);
+  unseat_button.setText("Unseat Students");
+  unseat_button.setLocalColorScheme(GCScheme.RED_SCHEME);
+  unseat_button.addEventHandler(this, "unseat_clicked");
 }
 
 // Variable declarations 
@@ -148,3 +156,4 @@ GTextField screenshot_entry;
 GPanel dialogue_box; 
 GLabel dialogue_label; 
 GButton ok_button; 
+GButton unseat_button; 

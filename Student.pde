@@ -34,7 +34,7 @@ class Student {
 
         textSize(14);
         this.entry_position = new PVector(10, 70 + this.id*30);
-        this.entry_width = textWidth(this.name) + 32; // calculate the entry width
+        this.entry_width = textWidth(this.name) + 38; // calculate the entry width
 
         this.attendance = "Present";
     }
@@ -57,7 +57,7 @@ class Student {
             if (selected_student == this.id) {
                 stroke(col_red0);
             } else if (student_hover == this.id) {
-                stroke(col_blu0);
+                stroke(col_blue0);
             } else {
                 stroke(col_bg3);
             }
@@ -83,6 +83,21 @@ class Student {
         }
         textAlign(LEFT, CENTER);
         text(this.name, topleft.x+24, this.entry_position.y);
+        
+        // attendance indicator
+        if (this.attendance == "Present") {
+            fill(col_green0);
+        } else if (this.attendance == "Excused") {
+            fill(col_yellow0); 
+        } else if (this.attendance == "Absent") {
+            fill(col_red0);
+        } else {
+            fill(0, 0, 0, 0); // this should never happen, but just in case
+        }
+        noStroke();
+        triangle(topleft.x + this.entry_width-10, topleft.y+2,
+                 topleft.x + this.entry_width-2, topleft.y+2,
+                 topleft.x + this.entry_width-2, topleft.y+10);
     }
 
     // draw the student's seated nametag on the classroom screen
@@ -93,7 +108,7 @@ class Student {
         if (selected_student == this.id) {
             stroke(col_red0);
         } else if (student_hover == this.id) {
-            stroke(col_blu0);
+            stroke(col_blue0);
         } else {
             stroke(col_bg3);
         }
@@ -114,8 +129,23 @@ class Student {
 
         // anchor icon
         if (this.anchored) {
-            image(lock_img, topleft.x + this.entry_width-10, topleft.y+24-10);
+            image(lock_img, topleft.x + this.entry_width-12, topleft.y+24-10);
         }
+        
+        // attendance indicator
+        if (this.attendance == "Present") {
+            fill(col_green0);
+        } else if (this.attendance == "Excused") {
+            fill(col_yellow0); 
+        } else if (this.attendance == "Absent") {
+            fill(col_red0);
+        } else {
+            fill(0, 0, 0, 0); // this should never happen, but just in case
+        }
+        noStroke();
+        triangle(topleft.x + this.entry_width-10, topleft.y+2,
+                 topleft.x + this.entry_width-2, topleft.y+2,
+                 topleft.x + this.entry_width-2, topleft.y+10);
     }
 
     void assign_seat(Seat se) {
