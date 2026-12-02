@@ -16,6 +16,8 @@ class Classroom {
     ArrayList<Student> students;
     ArrayList<Seat> seats;
     ArrayList<Landmark> landmarks;
+    
+    PImage classroom_img;
 
     // Constructors
 
@@ -29,16 +31,23 @@ class Classroom {
     }
 
     // Methods
-
+    
     void draw() {
+        if (this.classroom_img != null) {
+            image(this.classroom_img, this.origin.x, this.origin.y);
+        }
         for (Seat se : this.seats) {
             se.draw();
         }
         for (Landmark lm : this.landmarks) {
             lm.draw();
         }
-        for (Student st : this.students) {
-            st.draw();
+    }
+
+    // draw students in reverse order (higher index below other ones)
+    void draw_students() {
+        for (int i = this.students.size()-1; i >= 0; i--) {
+            this.students.get(i).draw();
         }
     } 
 
@@ -73,13 +82,56 @@ class Classroom {
     
     // unseat all unanchored students
     void unseat_students() {
-        for (Student st : room.students) {
+        for (Student st : this.students) {
             if (st.seat != null && !st.anchored) {
                 st.seat.unassign_student();
                 st.unassign_seat();
             }
         }
     }
-
+    
+    // clear all students
+    void clear_students() {
+        for (Student st : this.students) {
+            if (st.seat != null) {
+                st.seat.unassign_student();
+                st.unassign_seat();
+            }
+        }
+        this.students = new ArrayList<Student>();
+    }
+    
+    // load classroom layout image
+    void load_layout(String file_name) {
+        if (!valid_file(file_name)) {
+            return;
+        }
+        classroom_img = loadImage(file_name);
+        if (classroom_img == null) {
+            dialogue.show("The image could not be loaded.");
+            return;
+        }
+        
+        // rescale the image to fit inside the classroom screen
+        float scale_factor = min(this.size.x / classroom_img.width, this.size.y / classroom_img.height);
+        classroom_img.resize(int(classroom_img.width * scale_factor), int(classroom_img.height * scale_factor));
+    }
+    
+    void load_students(String file_name) {
+        if (!valid_file(file_name)) {
+            return;
+        }
+        String[] lines = loadStrings(file_name);
+        if (lines == null) {
+            dialogue.show("The student names could not be loaded.");
+            return;
+        }
+        
+        this.clear_students();
+        for (String line : lines) {
+            this.add_student(line);
+        }
+    }
+    
 
 }

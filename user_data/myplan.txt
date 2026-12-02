@@ -10,8 +10,10 @@
 700.0,300.0
 1
 whiteboard,400.0,200.0
-3
-al-hussain,6,false,1
-Landmark,away,0
-jason,2,false,0
-polina,1,false,0
+6
+Aaron George,1,false,0
+Jason Liao,3,false,0
+Student1,8,false,0
+Student2,2,false,0
+Student3,5,false,0
+Student4,7,false,0

@@ -28,12 +28,12 @@ class Landmark {
         fill(col_red0);
         stroke(col_red1);
         strokeWeight(2);
-        circle(this.position.x, this.position.y, 16);
+        circle(this.position.x, this.position.y, 14);
 
         fill(col_fg1);
         textAlign(CENTER);
-        textSize(12);
-        text(this.name, this.position.x, this.position.y + 22);
+        textSize(10);
+        text(this.name, this.position.x, this.position.y + 20);
     }
 
     

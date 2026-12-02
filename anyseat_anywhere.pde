@@ -37,7 +37,7 @@ PlanManager plan_manager;
 Attendance attendance;
 Dialogue dialogue;
 
-String mode = "Student"; // toolbar mode, one of {"Student", "Seat, Landmark"}
+String mode = "Default"; // current toolbar mode, in {"Default", "Landmark", "Seat", "Preference"}
 
 int student_hover = -1; // id of the student's entry/nametag hovered by the mouse, -1 by default
 int selected_student = -1; // id of the student selected first by the mouse, -1 by default
@@ -46,18 +46,18 @@ int seat_hover = -1; // id of the seat hovered by the mouse, -1 by default
 // Setup Functions
 
 void setup() {
-    size(1200, 800);
+    size(1200, 650);
     frameRate(120);
 
     font = createFont("Montserrat.ttf", 11);
     textFont(font);
 
     lock_img = loadImage("lock.png");
-    lock_img.resize(16, 16);
+    lock_img.resize(14, 14);
     
     createGUI();
 
-    room = new Classroom(200, 0, 700, 550);
+    room = new Classroom(200, 0, 700, 460);
     arranger = new Arranger(1000);
     plan_manager = new PlanManager();
     attendance = new Attendance();
@@ -87,6 +87,8 @@ void setup() {
 
 void draw() {
     background(col_bg0);
+    
+    room.draw();
 
     draw_students_panel();
     draw_info_panel();
@@ -94,7 +96,7 @@ void draw() {
     draw_gui();
     
     dialogue.draw();
-    room.draw();
+    room.draw_students();
 }
 
 void draw_students_panel() {
@@ -104,7 +106,8 @@ void draw_students_panel() {
     fill(col_bg1);
     rect(0, 0, 197, 800);
 
-    textSize(20);
+    textSize(18);
+    textAlign(LEFT);
     fill(col_fg0);
     text("Students", 15, 30);
 }
@@ -119,19 +122,19 @@ void draw_info_panel() {
 
 void draw_toolbar() {
     fill(col_bg2);
-    rect(200, 550, 700, 50);
+    rect(200, 460, 700, 40);
     fill(col_bg1);
-    rect(200, 553, 700, 50);
+    rect(200, 463, 700, 40);
 }
 
 void draw_gui() {
     fill(col_bg2);
-    rect(200, 600, 1000, 200);
+    rect(200, 500, 1000, 200);
     fill(col_bg1);
-    rect(200, 603, 1000, 200);
+    rect(200, 503, 1000, 200);
 
     stroke(col_bg3);
     strokeWeight(3);
-    line(490, 615, 490, 750);
-    line(795, 615, 795, 750);
+    line(490, 510, 490, 640);
+    line(795, 510, 795, 640);
 }

@@ -36,7 +36,7 @@ class Seat {
         }
         fill(col_bg3);
         strokeWeight(2);
-        circle(this.position.x, this.position.y, 20);
+        circle(this.position.x, this.position.y, 16);
     }
 
     void assign_student(Student st) {

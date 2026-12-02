@@ -32,7 +32,7 @@ void swap_students(Student st1, Student st2) {
 }
 
 
-String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM._-";
+String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM._-/";
 
 boolean valid_file(String file_name) {
     if (file_name.length() == 0) {
@@ -51,4 +51,25 @@ boolean valid_file(String file_name) {
     } 
     
     return true;
+}
+
+
+void hide_toolbar() {
+    add_student_button.setVisible(false);
+    place_landmarks_button.setVisible(false);
+    place_seats_button.setVisible(false);
+    preferences_button.setVisible(false);
+    place_landmarks_button.setText("Cancel");
+    place_seats_button.setText("Cancel");
+    preferences_button.setText("Cancel");
+}
+
+void show_toolbar() {
+    add_student_button.setVisible(true);
+    place_landmarks_button.setVisible(true);
+    place_seats_button.setVisible(true);
+    preferences_button.setVisible(true);
+    place_landmarks_button.setText("Place Landmarks");
+    place_seats_button.setText("Place Seats");
+    preferences_button.setText("Add Preferences");
 }

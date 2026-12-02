@@ -32,9 +32,9 @@ class Student {
         this.seat = null; // no assigned seat
         this.anchored = false;
 
-        textSize(14);
-        this.entry_position = new PVector(10, 70 + this.id*30);
-        this.entry_width = textWidth(this.name) + 38; // calculate the entry width
+        textSize(12);
+        this.entry_position = new PVector(10, 50 + this.id*26);
+        this.entry_width = textWidth(this.name) + 32; // calculate the entry width
 
         this.attendance = "Present";
     }
@@ -50,7 +50,7 @@ class Student {
 
     // draw the student's entry in the students panel
     void draw_entry() {
-        PVector topleft = new PVector(this.entry_position.x, this.entry_position.y-12);
+        PVector topleft = new PVector(this.entry_position.x, this.entry_position.y-10);
 
         // bounding rectangle
         if (this.seat == null) {
@@ -66,14 +66,14 @@ class Student {
             stroke(col_bg3);
             fill(col_bg3);
         }
-        strokeWeight(2);
-        rect(topleft.x, topleft.y, this.entry_width, 24);
+        strokeWeight(1.5);
+        rect(topleft.x, topleft.y, this.entry_width, 20);
 
         // id number
-        textSize(14);
+        textSize(12);
         fill(col_bg4);
         textAlign(CENTER, CENTER);
-        text(nf(this.id+1), topleft.x+12, this.entry_position.y);
+        text(nf(this.id+1), topleft.x+10, this.entry_position.y);
 
         // name label
         if (this.seat == null) {
@@ -82,7 +82,7 @@ class Student {
             fill(col_bg4);
         }
         textAlign(LEFT, CENTER);
-        text(this.name, topleft.x+24, this.entry_position.y);
+        text(this.name, topleft.x+19, this.entry_position.y);
         
         // attendance indicator
         if (this.attendance == "Present") {
@@ -102,7 +102,7 @@ class Student {
 
     // draw the student's seated nametag on the classroom screen
     void draw_nametag() {
-        PVector topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-12);
+        PVector topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-10);
 
         // bounding rectangle
         if (selected_student == this.id) {
@@ -113,23 +113,23 @@ class Student {
             stroke(col_bg3);
         }
         fill(col_bg2);
-        strokeWeight(2);
-        rect(topleft.x, topleft.y, this.entry_width, 24);
+        strokeWeight(1.5);
+        rect(topleft.x, topleft.y, this.entry_width, 20);
 
         // id number
-        textSize(14);
+        textSize(12);
         fill(col_bg4);
         textAlign(CENTER, CENTER);
-        text(nf(this.id+1), topleft.x+12, this.seat.position.y);
+        text(nf(this.id+1), topleft.x+10, this.seat.position.y);
 
         // name label
         fill(col_fg0);
         textAlign(LEFT, CENTER);
-        text(this.name, topleft.x+24, this.seat.position.y);
+        text(this.name, topleft.x+19, this.seat.position.y);
 
         // anchor icon
         if (this.anchored) {
-            image(lock_img, topleft.x + this.entry_width-12, topleft.y+24-10);
+            image(lock_img, topleft.x + this.entry_width-12, topleft.y+20-10);
         }
         
         // attendance indicator
@@ -164,7 +164,7 @@ class Student {
     // set name and recalculate entry width
     void set_name(String n) {
         this.name = n;
-        textSize(14);
+        textSize(12);
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
     }
 
