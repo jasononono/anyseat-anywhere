@@ -50,22 +50,11 @@ public void unseat_clicked(GButton source, GEvent event) { //_CODE_:unseat_butto
   room.unseat_students();
 } //_CODE_:unseat_button:354649:
 
-public void add_student_clicked(GButton source, GEvent event) { //_CODE_:add_student_button:516337:
+public void add_student_clicked(GButton source, GEvent event) { //_CODE_:add_student_button:639785:
   room.add_student("Student");
-} //_CODE_:add_student_button:516337:
+} //_CODE_:add_student_button:639785:
 
-public void place_landmarks_clicked(GButton source, GEvent event) { //_CODE_:place_landmarks_button:732420:
-  if (mode.equals("Default")) {
-    mode = "Landmark";
-    hide_toolbar();
-    place_landmarks_button.setVisible(true);
-  } else {
-    mode = "Default";
-    show_toolbar();
-  }
-} //_CODE_:place_landmarks_button:732420:
-
-public void place_seats_clicked(GButton source, GEvent event) { //_CODE_:place_seats_button:790967:
+public void place_seats_clicked(GButton source, GEvent event) { //_CODE_:place_seats_button:620996:
   if (mode.equals("Default")) {
     mode = "Seat";
     hide_toolbar();
@@ -74,9 +63,20 @@ public void place_seats_clicked(GButton source, GEvent event) { //_CODE_:place_s
     mode = "Default";
     show_toolbar();
   }
-} //_CODE_:place_seats_button:790967:
+} //_CODE_:place_seats_button:620996:
 
-public void preferences_clicked(GButton source, GEvent event) { //_CODE_:preferences_button:942172:
+public void place_landmarks_clicked(GButton source, GEvent event) { //_CODE_:place_landmarks_button:863163:
+  if (mode.equals("Default")) {
+    mode = "Landmark";
+    hide_toolbar();
+    place_landmarks_button.setVisible(true);
+  } else {
+    mode = "Default";
+    show_toolbar();
+  }
+} //_CODE_:place_landmarks_button:863163:
+
+public void preferences_clicked(GButton source, GEvent event) { //_CODE_:preferences_button:935664:
   if (mode.equals("Default")) {
     mode = "Preference";
     hide_toolbar();
@@ -85,7 +85,7 @@ public void preferences_clicked(GButton source, GEvent event) { //_CODE_:prefere
     mode = "Default";
     show_toolbar();
   }
-} //_CODE_:preferences_button:942172:
+} //_CODE_:preferences_button:935664:
 
 
 
@@ -112,7 +112,6 @@ public void createGUI(){
   save_plan_button.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   save_plan_button.addEventHandler(this, "save_plan_clicked");
   save_plan_entry = new GTextField(this, 625, 575, 120, 30, G4P.SCROLLBARS_NONE);
-  save_plan_entry.setText("myplan.txt");
   save_plan_entry.setPromptText("File name");
   save_plan_entry.setOpaque(true);
   screenshot_button = new GButton(this, 500, 610, 160, 30);
@@ -155,7 +154,6 @@ public void createGUI(){
   load_layout_entry.setPromptText("File name");
   load_layout_entry.setOpaque(true);
   screenshot_entry = new GTextField(this, 665, 610, 120, 30, G4P.SCROLLBARS_NONE);
-  screenshot_entry.setText("screenshot.png");
   screenshot_entry.setPromptText("File name");
   screenshot_entry.setOpaque(true);
   dialogue_box = new GPanel(this, 480, 265, 240, 120, "Dialogue");
@@ -180,15 +178,15 @@ public void createGUI(){
   add_student_button.setText("Add Student");
   add_student_button.setLocalColorScheme(GCScheme.GREEN_SCHEME);
   add_student_button.addEventHandler(this, "add_student_clicked");
-  place_landmarks_button = new GButton(this, 310, 467, 130, 30);
-  place_landmarks_button.setText("Place Landmarks");
-  place_landmarks_button.setLocalColorScheme(GCScheme.YELLOW_SCHEME);
-  place_landmarks_button.addEventHandler(this, "place_landmarks_clicked");
-  place_seats_button = new GButton(this, 445, 467, 95, 30);
+  place_seats_button = new GButton(this, 310, 467, 95, 30);
   place_seats_button.setText("Place Seats");
   place_seats_button.setLocalColorScheme(GCScheme.YELLOW_SCHEME);
   place_seats_button.addEventHandler(this, "place_seats_clicked");
-  preferences_button = new GButton(this, 545, 467, 130, 30);
+  place_landmarks_button = new GButton(this, 410, 467, 125, 30);
+  place_landmarks_button.setText("Place Landmarks");
+  place_landmarks_button.setLocalColorScheme(GCScheme.YELLOW_SCHEME);
+  place_landmarks_button.addEventHandler(this, "place_landmarks_clicked");
+  preferences_button = new GButton(this, 540, 467, 120, 30);
   preferences_button.setText("Add Preferences");
   preferences_button.setLocalColorScheme(GCScheme.YELLOW_SCHEME);
   preferences_button.addEventHandler(this, "preferences_clicked");
@@ -217,6 +215,6 @@ GLabel dialogue_label;
 GButton ok_button; 
 GButton unseat_button; 
 GButton add_student_button; 
-GButton place_landmarks_button; 
 GButton place_seats_button; 
+GButton place_landmarks_button; 
 GButton preferences_button; 

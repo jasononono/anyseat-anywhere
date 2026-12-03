@@ -4,7 +4,6 @@ anyseat_anywhere.pde
 Main program
 */
 
-
 import g4p_controls.*;
 
 
@@ -51,6 +50,7 @@ Seat potential_seat; // transparent preview during "Seat" mode
 PVector line_start; // start position of the "Preference" mode guidance line
 String pref_type = "near"; // type that is selected during "Preference" mode
 
+
 // Setup Functions
 
 void setup() {
@@ -62,7 +62,7 @@ void setup() {
 
     lock_img = loadImage("lock.png");
     lock_img.resize(14, 14);
-    
+
     createGUI();
 
     room = new Classroom(200, 0, 700, 460);
@@ -75,23 +75,26 @@ void setup() {
     potential_seat = new Seat(0, 0, -1);
 }
 
+
 // Draw Functions
 
 void draw() {
     background(col_bg0);
-    
+
     room.draw();
 
     // draw transparent object preview
     if (mode.equals("Landmark")) {
         potential_landmark.position.x = mouseX;
         potential_landmark.position.y = mouseY;
-        
+
         potential_landmark.draw(100);
     }
+
     if (mode.equals("Seat")) {
         potential_seat.position.x = mouseX;
         potential_seat.position.y = mouseY;
+
         potential_seat.draw(100);
     }
 
@@ -101,23 +104,28 @@ void draw() {
     draw_gui();
 
     room.draw_students();
+
     if (mode.equals("Preference") && select_type.equals("Student")) {
         strokeWeight(2);
+
         if (pref_type.equals("near")) {
             stroke(col_blue1);
         } else {
             stroke(col_red0);
         }
+
         line(line_start.x, line_start.y, mouseX, mouseY);
     }
-    
+
     dialogue.draw();
 }
+
 
 void draw_students_panel() {
     noStroke();
     fill(col_bg2);
     rect(0, 0, 200, 800);
+
     fill(col_bg1);
     rect(0, 0, 197, 800);
 
@@ -127,92 +135,100 @@ void draw_students_panel() {
     text("Students", 15, 30);
 }
 
+
 void draw_info_panel() {
     // Panel background
     noStroke();
     fill(col_bg2);
     rect(900, 0, 300, 600);
-
     fill(col_bg1);
     rect(903, 0, 297, 600);
 
     // Panel title
-    textAlign(LEFT, BASELINE);
+    textAlign(LEFT, TOP);
     textSize(18);
     fill(col_fg0);
-    text("Information", 920, 30);
+    text("Information", 920, 15);
 
     // Nothing selected
     if (select_type.equals("")) {
         textSize(12);
         fill(col_fg1);
-        text("Select an object to view its details.", 920, 50);
+        text("Select an object to view its details.", 920, 35);
         return;
     }
 
     // Basic info
     textSize(14);
     fill(col_fg1);
-    
-    if (select_type.equals("Student")) {
 
-        text("STUDENT", 920, 50);
+    if (select_type.equals("Student")) {
+        text("STUDENT", 920, 35);
         Student st = room.students.get(select_id);
         textSize(12);
 
         fill(col_fg3);
-        text("Name", 925, 80);
-        text("ID", 925, 100);
-        text("Anchored", 925, 120);
-        text("Attendance", 925, 140);
+        text("Name", 925, 65);
+        text("ID", 925, 85);
+        text("Anchored", 925, 105);
+        text("Attendance", 925, 125);
         fill(col_fg2);
-        text(st.name, 1030, 80);
-        text(st.id+1, 1030, 100);
-        text(st.anchored ? "Yes" : "No", 1030, 120);
-        text(st.attendance, 1030, 140);
+        text(st.name, 1030, 65);
+        text(st.id + 1, 1030, 85);
+        text(st.anchored ? "Yes" : "No", 1030, 105);
+        text(st.attendance, 1030, 125);
 
     } else if (select_type.equals("Landmark")) {
+        text("LANDMARK", 920, 35);
 
-        text("LANDMARK", 920, 50);
         Landmark lm = room.landmarks.get(select_id);
         textSize(12);
-
         fill(col_fg3);
-        text("Name", 925, 80);
-        text("ID", 925, 100);
+        text("Name", 925, 65);
+        text("ID", 925, 85);
         fill(col_fg2);
-        text(lm.name, 1030, 80);
-        text(lm.id+1, 1030, 100);
+        text(lm.name, 1030, 65);
+        text(lm.id + 1, 1030, 85);
 
     } else if (select_type.equals("Seat")) {
-        
-        text("SEAT", 920, 50);
+        text("SEAT", 920, 35);
         Seat se = room.seats.get(select_id);
         textSize(12);
-
         fill(col_fg3);
-        text("ID", 925, 80);
+        text("ID", 925, 65);
         fill(col_fg2);
-        text(se.id+1, 1030, 80);
-
+        text(se.id + 1, 1030, 65);
     }
-    
-    if (select_type.equals("Student")) { // Additional preference & notes info for students
+
+    // Additional information for students
+    if (select_type.equals("Student")) {
         Student st = room.students.get(select_id);
 
-        // Preferences heading
+        // Scenario
         textSize(14);
         fill(col_fg1);
-        text("Preferences", 920, 180);
+        text("Scenario", 920, 155);
+        textSize(12);
+        fill(col_fg2);
 
-        // Display preferences
+        if (st.scenario.equals("")) {
+            text("No scenario assigned.", 925, 175);
+        } else {
+            text(st.scenario, 925, 175, 260, 100);
+        }
+
+
+        // Preferences
+        textSize(14);
+        fill(col_fg1);
+        text("Preferences", 920, 225);
         textSize(12);
         fill(col_fg2);
 
         if (st.preferences.size() == 0) {
-            text("No preferences added.", 925, 200);
+            text("No preferences added.", 925, 250);
         } else {
-            int y = 210;
+            int y = 250;
 
             for (Preference p : st.preferences) {
                 String preference_text = "";
@@ -234,24 +250,23 @@ void draw_info_panel() {
             }
         }
 
-        // Notes heading
+
+        // Notes
         textSize(14);
         fill(col_fg1);
-        text("Notes", 920, 400);
+        text("Notes", 920, 385);
 
-        // Display the student's manually entered notes
         textSize(12);
         fill(col_fg2);
 
         if (st.notes.length() == 0) {
-            text("No notes added.", 925, 420);
+            text("No notes added.", 925, 405);
         } else {
-            text(st.notes, 925, 355, 260, 180);
+            text(st.notes, 925, 405, 260, 40);
         }
-
-
     }
 }
+
 
 void draw_toolbar() {
     fill(col_bg2);
@@ -259,6 +274,7 @@ void draw_toolbar() {
     fill(col_bg1);
     rect(200, 463, 700, 40);
 }
+
 
 void draw_gui() {
     fill(col_bg2);

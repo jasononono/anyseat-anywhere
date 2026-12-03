@@ -54,7 +54,7 @@ void mousePressed() {
     if (mode.equals("Preference") && select_type.equals("") && hover_type.equals("Student")) { // clicked on the first student in preference mode
         Student st = room.students.get(hover_id);
         if (st.seat == null) {
-            line_start = new PVector(st.entry_position.x + st.entry_width/2, st.entry_position.y + 10);
+            line_start = new PVector(st.entry_position.x + st.entry_width/2, st.entry_position.y);
         } else {
             line_start = st.seat.position.copy();
         }
