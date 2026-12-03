@@ -27,34 +27,36 @@ class PlanManager {
         pw.println(room.seats.size());
         for (Seat se : room.seats) {
             pw.print(se.position.x);
-            pw.print(',');
+            pw.print('\t');
             pw.println(se.position.y);
         }
 
         pw.println(room.landmarks.size());
         for (Landmark lm : room.landmarks) {
             pw.print(lm.name);
-            pw.print(',');
+            pw.print('\t');
             pw.print(lm.position.x);
-            pw.print(',');
+            pw.print('\t');
             pw.println(lm.position.y);
         }
         
         pw.println(room.students.size());
         for (Student st : room.students) {
             pw.print(st.name);
-            pw.print(',');
+            pw.print('\t');
             pw.print(st.seat != null ? st.seat.id : -1);
-            pw.print(',');
+            pw.print('\t');
             pw.print(st.anchored);
-            pw.print(',');
+            pw.print('\t');
+            pw.print(st.notes);
+            pw.print('\t');
             pw.println(st.preferences.size());
 
             for (Preference p : st.preferences) {
                 pw.print(p.target);
-                pw.print(',');
+                pw.print('\t');
                 pw.print(p.type);
-                pw.print(',');
+                pw.print('\t');
                 pw.println(p.id);
             }
         }
@@ -79,7 +81,7 @@ class PlanManager {
         int num_seats = int(lines[index]);
         index++;
         for (int i = 0; i < num_seats; i++) {
-            line = split(lines[index], ',');
+            line = split(lines[index], '\t');
             index++;
             room.add_seat(int(line[0]), int(line[1]));
         }
@@ -87,7 +89,7 @@ class PlanManager {
         int num_landmarks = int(lines[index]);
         index++;
         for (int i = 0; i < num_landmarks; i++) {
-            line = split(lines[index], ',');
+            line = split(lines[index], '\t');
             index++;
             room.add_landmark(line[0], int(line[1]), int(line[2]));
         }
@@ -96,8 +98,7 @@ class PlanManager {
         index++;
         int num_preferences;
         for (int i = 0; i < num_students; i++) {
-            line = split(lines[index], ',');
-            println(lines[index]);
+            line = split(lines[index], '\t');
             index++;
             room.add_student(line[0]);
 
@@ -110,10 +111,11 @@ class PlanManager {
             if (line[2].equals("true")) {
                 st.toggle_anchor();
             }
+            st.notes = line[3];
 
-            num_preferences = int(line[3]);
+            num_preferences = int(line[4]);
             for (int j = 0; j < num_preferences; j++) {
-                line = split(lines[index], ',');
+                line = split(lines[index], '\t');
                 index++;
                 
                 if (line[0].equals("Student")) {

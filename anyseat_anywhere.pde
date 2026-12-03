@@ -142,69 +142,114 @@ void draw_info_panel() {
     fill(col_fg0);
     text("Information", 920, 30);
 
-    // No student selected
-    if (!select_type.equals("Student")) {
-        textSize(14);
-        fill(col_fg0);
-        text("Select a student to view", 920, 70);
-        text("their preferences and notes.", 920, 90);
+    // Nothing selected
+    if (select_type.equals("")) {
+        textSize(12);
+        fill(col_fg1);
+        text("Select an object to view its details.", 920, 50);
         return;
     }
 
-    Student st = room.students.get(select_id);
-
-    // Student name
-    textSize(16);
-    fill(col_fg0);
-    text(st.name, 920, 70);
-
-    // Preferences heading
+    // Basic info
     textSize(14);
-    fill(col_fg0);
-    text("Preferences", 920, 110);
-
-    // Display preferences
-    textSize(12);
     fill(col_fg1);
+    
+    if (select_type.equals("Student")) {
 
-    if (st.preferences.size() == 0) {
-        text("No preferences added.", 920, 135);
-    } else {
-        int y = 135;
+        text("STUDENT", 920, 50);
+        Student st = room.students.get(select_id);
+        textSize(12);
 
-        for (Preference p : st.preferences) {
-            String preference_text = "";
+        fill(col_fg3);
+        text("Name", 925, 80);
+        text("ID", 925, 100);
+        text("Anchored", 925, 120);
+        text("Attendance", 925, 140);
+        fill(col_fg2);
+        text(st.name, 1030, 80);
+        text(st.id+1, 1030, 100);
+        text(st.anchored ? "Yes" : "No", 1030, 120);
+        text(st.attendance, 1030, 140);
 
-            if (p.type.equals("near")) {
-                preference_text = "Prefers to sit near ";
-            } else if (p.type.equals("away")) {
-                preference_text = "Prefers to sit away from ";
-            }
+    } else if (select_type.equals("Landmark")) {
 
-            if (p.target.equals("Student")) {
-                preference_text += room.students.get(p.id).name;
-            } else if (p.target.equals("Landmark")) {
-                preference_text += room.landmarks.get(p.id).name;
-            }
+        text("LANDMARK", 920, 50);
+        Landmark lm = room.landmarks.get(select_id);
+        textSize(12);
 
-            text(preference_text, 920, y);
-            y += 22;
-        }
+        fill(col_fg3);
+        text("Name", 925, 80);
+        text("ID", 925, 100);
+        fill(col_fg2);
+        text(lm.name, 1030, 80);
+        text(lm.id+1, 1030, 100);
+
+    } else if (select_type.equals("Seat")) {
+        
+        text("SEAT", 920, 50);
+        Seat se = room.seats.get(select_id);
+        textSize(12);
+
+        fill(col_fg3);
+        text("ID", 925, 80);
+        fill(col_fg2);
+        text(se.id+1, 1030, 80);
+
     }
+    
+    if (select_type.equals("Student")) { // Additional preference & notes info for students
+        Student st = room.students.get(select_id);
 
-    // Notes heading
-    textSize(14);
-    fill(col_fg0);
-    text("Notes", 920, 330);
+        // Preferences heading
+        textSize(14);
+        fill(col_fg1);
+        text("Preferences", 920, 180);
 
-    // Display the student's manually entered notes
-    textSize(12);
-    fill(col_fg1);
+        // Display preferences
+        textSize(12);
+        fill(col_fg2);
 
-    if (st.notes.length() == 0) {
-        text("No notes added.", 920, 355);
-    } else {
-        text(st.notes, 920, 355, 260, 180);
+        if (st.preferences.size() == 0) {
+            text("No preferences added.", 925, 200);
+        } else {
+            int y = 210;
+
+            for (Preference p : st.preferences) {
+                String preference_text = "";
+
+                if (p.type.equals("near")) {
+                    preference_text = "Near ";
+                } else if (p.type.equals("away")) {
+                    preference_text = "Away from ";
+                }
+
+                if (p.target.equals("Student")) {
+                    preference_text += room.students.get(p.id).name;
+                } else if (p.target.equals("Landmark")) {
+                    preference_text += room.landmarks.get(p.id).name;
+                }
+
+                text(preference_text, 925, y);
+                y += 22;
+            }
+        }
+
+        // Notes heading
+        textSize(14);
+        fill(col_fg1);
+        text("Notes", 920, 400);
+
+        // Display the student's manually entered notes
+        textSize(12);
+        fill(col_fg2);
+
+        if (st.notes.length() == 0) {
+            text("No notes added.", 925, 420);
+        } else {
+            text(st.notes, 925, 355, 260, 180);
+        }
+
+
     }
 }
 
