@@ -26,16 +26,20 @@ class Seat {
 
     // Methods
 
-    void draw() {
-        if (seat_hover == this.id && selected_student != -1) {
-            stroke(col_red0);
-        } else if (seat_hover == this.id) {
-            stroke(col_blue0);
+    void draw(float opacity) {
+        if (select_type.equals("Seat") && select_id == this.id) {
+            stroke(col_red0, opacity);
+        } else if (hover_type.equals("Seat") && hover_id == this.id && !mode.equals("Preference")) {
+            if (select_type.equals("Student")) {
+                stroke(col_yellow1, opacity);
+            } else {
+                stroke(col_blue0, opacity);
+            }
         } else {
-            stroke(col_bg4);
+            stroke(col_bg4, opacity);
         }
-        fill(col_bg3);
-        strokeWeight(2);
+        fill(col_bg3, opacity);
+        strokeWeight(1.5);
         circle(this.position.x, this.position.y, 16);
     }
 

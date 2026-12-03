@@ -93,10 +93,11 @@ class PlanManager {
         }
 
         int num_students = int(lines[index]);
-        int num_preferences;
         index++;
+        int num_preferences;
         for (int i = 0; i < num_students; i++) {
             line = split(lines[index], ',');
+            println(lines[index]);
             index++;
             room.add_student(line[0]);
 
@@ -116,7 +117,7 @@ class PlanManager {
                 index++;
                 
                 if (line[0].equals("Student")) {
-                    st.preferences.add(new Preference(line[1], room.students.get(int(line[2]))));
+                    st.preferences.add(new Preference(line[1], int(line[2]))); // see Preference.pde for an explanation of this overload
                 } else if (line[0].equals("Landmark")) {
                     st.preferences.add(new Preference(line[1], room.landmarks.get(int(line[2]))));
                 }

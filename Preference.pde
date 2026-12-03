@@ -22,6 +22,14 @@ class Preference {
         this.id = st.id;
     }
 
+    // this overload is used by PlanManager.import_data
+    // initialize a Student preference directly with the student id, without needing the discrete target object (because it might not be initialized yet)
+    Preference(String t, int i) {
+        this.target = "Student";
+        this.type = t;
+        this.id = i;
+    }
+
     Preference(String t, Landmark lm) {
         this.target = "Landmark";
         this.type = t;

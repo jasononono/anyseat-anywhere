@@ -6,70 +6,140 @@ Mouse and keyboard inputs
 
 
 void mouseMoved() {
+    if (mode.equals("Landmark") || mode.equals("Seat")) {
+        return;
+    }
     PVector mouse = new PVector(mouseX, mouseY);
+    hover_id = -1;
+    hover_type = "";
 
-    student_hover = -1;
     for (Student st : room.students) {
         if (st.touching(mouse)) {
-            student_hover = st.id;
+            hover_type = "Student";
+            hover_id = st.id;
             return;
         }
     }
-
-    seat_hover = -1;
     for (Seat se : room.seats) {
         if (se.touching(mouse)) {
-            seat_hover = se.id;
+            hover_type = "Seat";
+            hover_id = se.id;
+            return;
+        }
+    }
+    for (Landmark lm : room.landmarks) {
+        if (lm.touching(mouse)) {
+            hover_type = "Landmark";
+            hover_id = lm.id;
             return;
         }
     }
 }
 
 void mousePressed() {
-    if (student_hover != -1) { // clicked on student
-        if (selected_student == student_hover) {
-            selected_student = -1;
-        } else if (selected_student != -1) { // swap two students
-            Student st1 = room.students.get(selected_student);
-            Student st2 = room.students.get(student_hover);
-            swap_students(st1, st2);
-            selected_student = -1;
+    PVector mouse = new PVector(mouseX, mouseY);
+
+    if (mode.equals("Landmark")) {
+        if (room.in_bounds(mouse)) {
+            room.add_landmark("Landmark", int(mouse.x), int(mouse.y));
+        }
+        return;
+    }
+    if (mode.equals("Seat")) {
+        if (room.in_bounds(mouse)) {
+            room.add_seat(int(mouse.x), int(mouse.y));
+        }
+        return;
+    }
+    if (mode.equals("Preference") && select_type.equals("") && hover_type.equals("Student")) { // clicked on the first student in preference mode
+        Student st = room.students.get(hover_id);
+        if (st.seat == null) {
+            line_start = new PVector(st.entry_position.x + st.entry_width/2, st.entry_position.y + 10);
         } else {
-            selected_student = student_hover;
+            line_start = st.seat.position.copy();
         }
-        return;
     }
-    
-    if (seat_hover != -1 && selected_student != -1) { // clicked on seat
-        Student st = room.students.get(selected_student);
-        Seat se = room.seats.get(seat_hover);
-        st.assign_seat(se);
-        se.assign_student(st);
-        selected_student = -1;
+
+    if (hover_type.equals(select_type) && hover_id == select_id) { // clicked on the same object twice
+        select_type = "";
+        select_id = -1;
         return;
     }
 
-    if (mouseX < 200 && selected_student != -1) { // clicked on students panel
-        Student st = room.students.get(selected_student);
-        if (st.seat != null) {
-            st.seat.unassign_student();
-            st.unassign_seat();
+    if (select_type.equals("Student")) { // selected a student previous, so perform some action with that student
+        Student st = room.students.get(select_id);
+        
+        if (hover_type.equals("Student")) { // clicked on another student
+            Student st2 = room.students.get(hover_id);
+            if (mode.equals("Default")) { // swap two students
+                swap_students(st, st2);
+            } else { // add a preference
+                st.preferences.add(new Preference(pref_type, st2));
+            }
+            select_type = "";
+            select_id = -1;
+            return;
         }
-        selected_student = -1;
-        return;
+        if (hover_type.equals("Seat")) {
+            Seat se = room.seats.get(hover_id);
+            if (mode.equals("Default")) { // assign student to seat
+                st.assign_seat(se);
+                se.assign_student(st);
+            }
+            select_type = "";
+            select_id = -1;
+            return;
+        }
+        if (hover_type.equals("Landmark")) {
+            Landmark lm = room.landmarks.get(hover_id);
+            if (mode.equals("Preference")) {
+                st.preferences.add(new Preference(pref_type, lm));
+            }
+            select_type = "";
+            select_id = -1;
+            return;
+        }
+        if (mouse.x < 200) { // clicked on students panel
+            if (st.seat != null && mode.equals("Default")) {
+                st.seat.unassign_student();
+                st.unassign_seat();
+            }
+            select_type = "";
+            select_id = -1;
+            return;
+        }
     }
 
-    // clicked empty space
-    selected_student = -1;
+    if (hover_type.equals("")) { // clicked on empty space
+        select_type = "";
+        select_id = -1;
+    } else {
+        select_type = hover_type;
+        select_id = hover_id;
+    }
 }
 
 void keyPressed() {
-    if (selected_student != -1) {
-        Student st = room.students.get(selected_student);
-        if (key == 'a' && st.seat != null) {
-            st.toggle_anchor();
-            selected_student = -1;
+    if (key == CODED) {
+        if (keyCode == SHIFT && mode.equals("Preference")) {
+            pref_type = "away";
         }
-        return;
+    } else {
+        if (key == 'a' && mode.equals("Default") && select_type.equals("Student")) {
+            room.students.get(select_id).toggle_anchor();
+            select_type = "";
+            select_id = -1;
+            return;
+        }
+    }
+}
+
+void keyReleased() {
+    if (key == CODED) {
+        if (keyCode == SHIFT && mode.equals("Preference")) {
+            pref_type = "near";
+        }
+    } else {
+
     }
 }

@@ -37,10 +37,10 @@ class Classroom {
             image(this.classroom_img, this.origin.x, this.origin.y);
         }
         for (Seat se : this.seats) {
-            se.draw();
+            se.draw(255);
         }
         for (Landmark lm : this.landmarks) {
-            lm.draw();
+            lm.draw(255);
         }
     }
 

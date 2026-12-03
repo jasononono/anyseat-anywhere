@@ -21,6 +21,8 @@ class Student {
     float entry_width; // width of the student's entry in the students panel
 
     String attendance; // in {"Present", "Absent"}
+    
+    String notes;
 
     // Constructors
 
@@ -37,27 +39,30 @@ class Student {
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
 
         this.attendance = "Present";
+
+        this.notes = "";
     }
 
     // Methods
 
     void draw() {
-        this.draw_entry();
+        this.draw_nametag(new PVector(this.entry_position.x, this.entry_position.y-10), this.seat == null);
         if (this.seat != null) {
-            this.draw_nametag();
+            this.draw_nametag(new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-10), true);
         }
     }
 
-    // draw the student's entry in the students panel
-    void draw_entry() {
-        PVector topleft = new PVector(this.entry_position.x, this.entry_position.y-10);
-
+    void draw_nametag(PVector topleft, boolean active) { // if active is true, then the nametag will be drawn as grayed out
         // bounding rectangle
-        if (this.seat == null) {
-            if (selected_student == this.id) {
+        if (active) {
+            if (select_type.equals("Student") && select_id == this.id) {
                 stroke(col_red0);
-            } else if (student_hover == this.id) {
-                stroke(col_blue0);
+            } else if (hover_type.equals("Student") && hover_id == this.id) {
+                if (select_type.equals("Student")) {
+                    stroke(col_yellow1);
+                } else {
+                    stroke(col_blue0);
+                }
             } else {
                 stroke(col_bg3);
             }
@@ -73,59 +78,16 @@ class Student {
         textSize(12);
         fill(col_bg4);
         textAlign(CENTER, CENTER);
-        text(nf(this.id+1), topleft.x+10, this.entry_position.y);
+        text(nf(this.id+1), topleft.x+10, topleft.y+10);
 
         // name label
-        if (this.seat == null) {
+        if (active) {
             fill(col_fg0);
         } else {
             fill(col_bg4);
         }
         textAlign(LEFT, CENTER);
-        text(this.name, topleft.x+19, this.entry_position.y);
-        
-        // attendance indicator
-        if (this.attendance == "Present") {
-            fill(col_green0);
-        } else if (this.attendance == "Excused") {
-            fill(col_yellow0); 
-        } else if (this.attendance == "Absent") {
-            fill(col_red0);
-        } else {
-            fill(0, 0, 0, 0); // this should never happen, but just in case
-        }
-        noStroke();
-        triangle(topleft.x + this.entry_width-10, topleft.y+2,
-                 topleft.x + this.entry_width-2, topleft.y+2,
-                 topleft.x + this.entry_width-2, topleft.y+10);
-    }
-
-    // draw the student's seated nametag on the classroom screen
-    void draw_nametag() {
-        PVector topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-10);
-
-        // bounding rectangle
-        if (selected_student == this.id) {
-            stroke(col_red0);
-        } else if (student_hover == this.id) {
-            stroke(col_blue0);
-        } else {
-            stroke(col_bg3);
-        }
-        fill(col_bg2);
-        strokeWeight(1.5);
-        rect(topleft.x, topleft.y, this.entry_width, 20);
-
-        // id number
-        textSize(12);
-        fill(col_bg4);
-        textAlign(CENTER, CENTER);
-        text(nf(this.id+1), topleft.x+10, this.seat.position.y);
-
-        // name label
-        fill(col_fg0);
-        textAlign(LEFT, CENTER);
-        text(this.name, topleft.x+19, this.seat.position.y);
+        text(this.name, topleft.x+19, topleft.y+10);
 
         // anchor icon
         if (this.anchored) {
