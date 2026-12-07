@@ -125,41 +125,7 @@ class Classroom {
         for (String line : lines) {
             this.add_student(line);
         }
-        
-        this.assign_scenarios("user_data/scenarios.txt");
     }
     
-    void assign_scenarios(String file_name) {
-        String[] lines = loadStrings(file_name);
-
-        if (lines == null) {
-            dialogue.show("The scenarios could not be loaded.");
-            return;
-        }
-
-        ArrayList<String> available_scenarios = new ArrayList<String>();
-
-        for (String line : lines) {
-            if (!line.trim().equals("")) {
-                available_scenarios.add(line.trim());
-            }
-        }
-
-        // Clear any scenarios assigned previously
-        for (Student st : this.students) {
-            st.scenario = "";
-        }
-
-        // Randomly assign scenarios without repeats
-        for (Student st : this.students) {
-            if (available_scenarios.size() == 0) {
-                break;
-            }
-
-            int random_index = int(random(available_scenarios.size()));
-            st.scenario = available_scenarios.get(random_index);
-            available_scenarios.remove(random_index);
-        }
-    }
 
 }

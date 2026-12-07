@@ -21,7 +21,6 @@ class Student {
     float entry_width; // width of the student's entry in the students panel
 
     String attendance; // in {"Present", "Absent"}
-    String scenario;
     String notes;
 
     // Constructors
@@ -39,7 +38,6 @@ class Student {
         this.entry_width = textWidth(this.name) + 32; // calculate the entry width
 
         this.attendance = "Present";
-        this.scenario = "";
         this.notes = "";
     }
 

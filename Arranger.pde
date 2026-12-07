@@ -14,20 +14,20 @@ class Arranger {
 
     // Fields
 
-    int max_attempts;
+    int max_attempts; // number of times to shuffle and score the classroom per arranging
     
     // Constructors
     
     Arranger(int m) {
-        this.max_attempts = m; 
+        this.max_attempts = m;
     }
 
     // Methods
 
     // place all unassigned students into seats
     void generate(Classroom room) {
-        IntList available_students = new IntList();
-        IntList available_seats = new IntList();
+        IntList available_students = new IntList(); // list of unanchored students
+        IntList available_seats = new IntList(); // list of seats not occupied by anchored students
         for (Student st : room.students) {
             if (!st.anchored) {
                 available_students.append(st.id);
@@ -45,9 +45,9 @@ class Arranger {
             return;
         }
 
-        shuffle(room, available_students, available_seats);
+        shuffle(room, available_students, available_seats); // initial shuffle
         float best_score = get_score(room);
-        IntList best_arr = new IntList(); // best arrangement
+        IntList best_arr = new IntList(); // save the best arrangement so far
         save(room, best_arr);
 
         float score;
@@ -56,19 +56,20 @@ class Arranger {
             score = get_score(room);
             if (score > best_score) {
                 best_score = score;
-                save(room, best_arr);
+                save(room, best_arr); // save the best arrangement so far
             }
         }
 
-        apply(room, best_arr);
+        apply(room, best_arr); // apply the best arrangement
     }
 
+    // shuffle
     void shuffle(Classroom room, IntList available_students, IntList available_seats) {
         available_students.shuffle();
         available_seats.shuffle();
         room.unseat_students();
 
-        // rearrange
+        // set student seat
         for (int i = 0; i < available_students.size(); i++) {
             Student st = room.students.get(available_students.get(i));
             Seat se = room.seats.get(available_seats.get(i));
@@ -77,17 +78,22 @@ class Arranger {
         }
     }
 
+    // give the current arrangement a score
+    // for "away" preferences, the score increases by the distance (farther = better)
+    // for "near" preferences, the score decreases by the distance (farther = worse)
     float get_score(Classroom room) {
         float score = 0;
         float dist = 0;
 
         for (Student st : room.students) {
             for (Preference p : st.preferences) {
+                // calculate distance
                 if (p.target.equals("Student")) {
                     dist = PVector.dist(st.seat.position, room.students.get(p.id).seat.position);
                 } else if (p.target.equals("Landmark")) {
                     dist = PVector.dist(st.seat.position, room.landmarks.get(p.id).position);
                 }
+                // update score
                 if (p.type.equals("near")) {
                     score -= dist; // the greater the distance, the less optimal
                 } else if (p.type.equals("away")) {
@@ -107,6 +113,7 @@ class Arranger {
         }
     }
 
+    // apply the changes listed in the array
     void apply(Classroom room, IntList arr) {
         for (Student st : room.students) {
             Seat se = room.seats.get(arr.get(st.id));

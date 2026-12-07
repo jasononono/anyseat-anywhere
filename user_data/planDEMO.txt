@@ -38,26 +38,26 @@ Mr. Schattman	266.0	61.0
 Whiteboard	585.0	14.0
 Charger	794.0	155.0
 16
-Lilith Kent	26	false		0
-Mekhi Warren	9	false		0
+Lilith Kent	3	false		0
+Mekhi Warren	6	false		0
 Sloane Burch	29	false	I want to be close to the teacher, like really close. 	1
 Landmark	near	0
-Gerald Byrd	18	false		0
-Giselle Hunter	13	false		0
+Gerald Byrd	24	false		0
+Giselle Hunter	28	false		0
 Archer Steele	31	false	I would like to sit at the front of the class with my back facing my enemy. 	1
 Landmark	near	1
 Rylie Curtis	12	true	I want to stay at Table 4. 	0
-Muhammad Doyle	2	false		0
-Annalise Palmer	21	false		0
-Theo Brewer	4	false		0
-Thea Hawkins	33	false	I prefer sitting with my friends (Archer, Gerald & Carolina) because I can't bear unknown people - they are just so annoying.	3
-Student	near	5
+Muhammad Doyle	4	false		0
+Annalise Palmer	27	false		0
+Theo Brewer	13	false		0
+Thea Hawkins	22	false	I prefer sitting with my friends (Archer, Gerald & Annalise) because I can't bear unknown people - they are just so annoying.	3
 Student	near	3
-Student	near	14
-Victor Daniels	27	false	I'm scared of Mr. Schattman. 	1
+Student	near	8
+Student	near	5
+Victor Daniels	25	false	I'm scared of Mr. Schattman. 	1
 Landmark	away	0
-Ember Baldwin	1	false		0
-Jaiden Goodman	20	false		0
-Carolina Wright	25	false	Can I sit with my friend (Lilith)? They have to tell me more tea!	1
-Student	near	0
+Ember Baldwin	8	false		0
+Jaiden Goodman	19	false		0
+Carolina Wright	15	false	Can I sit with my friend (Jaiden)? They have to tell me more tea!	1
+Student	near	13
 Grayson Waters	23	false	I really don’t care…	0

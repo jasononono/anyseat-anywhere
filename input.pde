@@ -6,6 +6,9 @@ Mouse and keyboard inputs
 
 
 void mouseMoved() {
+    if (!program_started) {
+        return;
+    }
     if (mode.equals("Landmark") || mode.equals("Seat")) {
         return;
     }
@@ -37,6 +40,9 @@ void mouseMoved() {
 }
 
 void mousePressed() {
+    if (!program_started) {
+        return;
+    }
     PVector mouse = new PVector(mouseX, mouseY);
     line_start = null;
 
@@ -128,21 +134,23 @@ void mousePressed() {
 }
 
 void keyPressed() {
+    if (!program_started) {
+        return;
+    }
     if (key == CODED) {
         if (keyCode == SHIFT && mode.equals("Preference")) {
             pref_type = "away";
         }
-    } else {
-      
     }
 }
 
 void keyReleased() {
+    if (!program_started) {
+        return;
+    }
     if (key == CODED) {
         if (keyCode == SHIFT && mode.equals("Preference")) {
             pref_type = "near";
         }
-    } else {
-
     }
 }

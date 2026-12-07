@@ -1,15 +1,16 @@
 /*
 anyseat_anywhere.pde
 
-Main program
+This is the main program.
 */
+
 
 import g4p_controls.*;
 
 
 // Global Variables
 
-// colours: smaller number = lighter gradient
+// preset colour templates: smaller number = lighter gradient
 // bg: background (sand yellow), fg: foreground (navy blue)
 color col_bg0 = color(247, 243, 225);
 color col_bg1 = color(248, 242, 214);
@@ -29,16 +30,23 @@ color col_green1 = color(60, 181, 53);
 color col_yellow0 = color(235, 215, 103);
 color col_yellow1 = color(222, 177, 62);
 
+// external fonts and images
 PFont font;
 PImage lock_img;
+PImage logo_img;
 
+// Startup logo variables
+boolean program_started = false;
+int logo_start_frame = 0;
+
+// program objects
 Classroom room;
 Arranger arranger;
 PlanManager plan_manager;
 Attendance attendance;
 Dialogue dialogue;
 
-String mode = "Default"; // current toolbar mode, in {"Default", "Landmark", "Seat", "Preference"}
+String mode = "Default"; // current toolbar mode, one of {"Default", "Landmark", "Seat", "Preference"}
 
 String hover_type = ""; // type of object being hovered by the mouse, in {"Student", "Seat", "Landmark"}
 int hover_id = -1; // id of object being hovered over
@@ -48,7 +56,7 @@ int select_id = -1; // id of the object selected
 Landmark potential_landmark; // transparent preview during "Landmark" mode
 Seat potential_seat; // transparent preview during "Seat" mode
 PVector line_start; // start position of the "Preference" mode guidance line
-String pref_type = "near"; // type that is selected during "Preference" mode
+String pref_type = "near"; // type that is currently selected during "Preference" mode
 
 
 // Setup Functions
@@ -63,23 +71,52 @@ void setup() {
     lock_img = loadImage("lock.png");
     lock_img.resize(14, 14);
 
-    createGUI();
-    hide_info_fields();
+    // Load the startup logo
+    logo_img = loadImage("logo.png");
 
-    room = new Classroom(200, 0, 700, 460);
-    arranger = new Arranger(1000);
-    plan_manager = new PlanManager();
-    attendance = new Attendance();
-    dialogue = new Dialogue();
-
-    potential_landmark = new Landmark("Landmark", 0, 0, -1);
-    potential_seat = new Seat(0, 0, -1);
+    // Remember when the logo animation starts
+    logo_start_frame = frameCount;
 }
 
 
 // Draw Functions
 
 void draw() {
+
+    // Show the logo until the startup animation is finished
+    if (!program_started) {
+        background(col_bg1);
+
+        int frames_passed = frameCount - logo_start_frame;
+
+        // Grow the logo from tiny to large over 0.5 seconds
+        float logo_size = map(frames_passed, 0, 60, 10, 500);
+        logo_size = constrain(logo_size, 10, 500);
+        
+        imageMode(CENTER);
+        image(logo_img, width / 2, height / 2, logo_size, logo_size);
+        imageMode(CORNER);
+        
+        // Start the program after 1 second and initialize variables
+        if (frames_passed >= 150) {
+            program_started = true;
+
+            createGUI();
+            hide_info_fields(); // info fields are initially hidden
+
+            room = new Classroom(200, 0, 700, 460);
+            arranger = new Arranger(100000);
+            plan_manager = new PlanManager();
+            attendance = new Attendance();
+            dialogue = new Dialogue();
+
+            potential_landmark = new Landmark("Landmark", 0, 0, -1); // initialize with placeholder values
+            potential_seat = new Seat(0, 0, -1); // initialize with placeholder values
+        }
+
+        return;
+    }
+
     background(col_bg0);
 
     room.draw();
@@ -89,16 +126,17 @@ void draw() {
         potential_landmark.position.x = mouseX;
         potential_landmark.position.y = mouseY;
 
-        potential_landmark.draw(100);
+        potential_landmark.draw(100); // draw as half-transparent
     }
 
     if (mode.equals("Seat")) {
         potential_seat.position.x = mouseX;
         potential_seat.position.y = mouseY;
 
-        potential_seat.draw(100);
+        potential_seat.draw(100); // draw as half-transparent
     }
 
+    // draw gui elements
     draw_students_panel();
     draw_info_panel();
     draw_toolbar();
@@ -106,6 +144,7 @@ void draw() {
 
     room.draw_students();
 
+    // draw preference indicator line
     if (mode.equals("Preference")) {
         strokeWeight(2);
 
@@ -114,7 +153,7 @@ void draw() {
         } else {
             stroke(col_red0);
         }
-        if (line_start != null) {
+        if (line_start != null) { // if the line is currently showing
             line(line_start.x, line_start.y, mouseX, mouseY);          
         }
 
@@ -123,7 +162,7 @@ void draw() {
     dialogue.draw();
 }
 
-
+// left students panel geometry
 void draw_students_panel() {
     noStroke();
     fill(col_bg2);
@@ -138,7 +177,7 @@ void draw_students_panel() {
     text("Students", 15, 30);
 }
 
-
+// right info panel geometry & text
 void draw_info_panel() {
     // Panel background
     noStroke();
@@ -153,7 +192,7 @@ void draw_info_panel() {
     fill(col_fg0);
     text("Information", 920, 15);
 
-    // Nothing selected
+    // if nothing is selected
     if (select_type.equals("")) {
         textSize(12);
         fill(col_fg1);
@@ -161,7 +200,7 @@ void draw_info_panel() {
         return;
     }
 
-    // Basic info
+    // Basic info (e.g. name, id), drawn based on what object is selected
     textSize(14);
     fill(col_fg1);
 
@@ -216,8 +255,9 @@ void draw_info_panel() {
         } else {
             int y = 175;
 
+            // display each student preference
             for (Preference p : st.preferences) {
-                String preference_text = "";
+                String preference_text = ""; // the message to be displayed per line
 
                 if (p.type.equals("near")) {
                     preference_text = "Near ";
@@ -236,7 +276,6 @@ void draw_info_panel() {
             }
         }
 
-
         // Notes heading
         textSize(14);
         fill(col_fg1);
@@ -244,7 +283,7 @@ void draw_info_panel() {
     }
 }
 
-
+// draw the geometry of the middle tool bar
 void draw_toolbar() {
     fill(col_bg2);
     rect(200, 460, 700, 40);
@@ -252,7 +291,7 @@ void draw_toolbar() {
     rect(200, 463, 700, 40);
 }
 
-
+// draw bottom controls panel geometry
 void draw_gui() {
     fill(col_bg2);
     rect(200, 500, 1000, 200);

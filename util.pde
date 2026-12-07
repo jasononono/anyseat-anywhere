@@ -62,6 +62,10 @@ void hide_toolbar() {
     place_landmarks_button.setText("Cancel");
     place_seats_button.setText("Cancel");
     preferences_button.setText("Cancel");
+    
+    select_type = "";
+    select_id = 0;
+    hide_info_fields();
 }
 
 void show_toolbar() {
@@ -72,6 +76,10 @@ void show_toolbar() {
     place_landmarks_button.setText("Place Landmarks");
     place_seats_button.setText("Place Seats");
     preferences_button.setText("Add Preferences");
+    
+    select_type = "";
+    select_id = 0;
+    hide_info_fields();
 }
 
 void hide_info_fields() {

@@ -119,6 +119,10 @@ class PlanManager {
                 }
             }
         }
+        
+        select_type = "";
+        select_id = 0;
+        hide_info_fields();
     }
     
     void screenshot(String file_name) {
