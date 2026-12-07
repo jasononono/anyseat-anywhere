@@ -64,6 +64,7 @@ void setup() {
     lock_img.resize(14, 14);
 
     createGUI();
+    hide_info_fields();
 
     room = new Classroom(200, 0, 700, 460);
     arranger = new Arranger(1000);
@@ -105,7 +106,7 @@ void draw() {
 
     room.draw_students();
 
-    if (mode.equals("Preference") && select_type.equals("Student")) {
+    if (mode.equals("Preference")) {
         strokeWeight(2);
 
         if (pref_type.equals("near")) {
@@ -113,8 +114,10 @@ void draw() {
         } else {
             stroke(col_red0);
         }
+        if (line_start != null) {
+            line(line_start.x, line_start.y, mouseX, mouseY);          
+        }
 
-        line(line_start.x, line_start.y, mouseX, mouseY);
     }
 
     dialogue.draw();
@@ -173,10 +176,7 @@ void draw_info_panel() {
         text("Anchored", 925, 105);
         text("Attendance", 925, 125);
         fill(col_fg2);
-        text(st.name, 1030, 65);
         text(st.id + 1, 1030, 85);
-        text(st.anchored ? "Yes" : "No", 1030, 105);
-        text(st.attendance, 1030, 125);
 
     } else if (select_type.equals("Landmark")) {
         text("LANDMARK", 920, 35);
@@ -204,31 +204,17 @@ void draw_info_panel() {
     if (select_type.equals("Student")) {
         Student st = room.students.get(select_id);
 
-        // Scenario
-        textSize(14);
-        fill(col_fg1);
-        text("Scenario", 920, 155);
-        textSize(12);
-        fill(col_fg2);
-
-        if (st.scenario.equals("")) {
-            text("No scenario assigned.", 925, 175);
-        } else {
-            text(st.scenario, 925, 175, 260, 100);
-        }
-
-
         // Preferences
         textSize(14);
         fill(col_fg1);
-        text("Preferences", 920, 225);
+        text("Preferences", 920, 155);
         textSize(12);
         fill(col_fg2);
 
         if (st.preferences.size() == 0) {
-            text("No preferences added.", 925, 250);
+            text("No preferences added.", 925, 175);
         } else {
-            int y = 250;
+            int y = 175;
 
             for (Preference p : st.preferences) {
                 String preference_text = "";
@@ -251,19 +237,10 @@ void draw_info_panel() {
         }
 
 
-        // Notes
+        // Notes heading
         textSize(14);
         fill(col_fg1);
-        text("Notes", 920, 385);
-
-        textSize(12);
-        fill(col_fg2);
-
-        if (st.notes.length() == 0) {
-            text("No notes added.", 925, 405);
-        } else {
-            text(st.notes, 925, 405, 260, 40);
-        }
+        text("Notes", 920, 350);
     }
 }
 

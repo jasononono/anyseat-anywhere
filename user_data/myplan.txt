@@ -1,0 +1,63 @@
+34
+255.0	196.0
+246.0	229.0
+237.0	261.0
+326.0	213.0
+318.0	248.0
+312.0	283.0
+327.0	434.0
+365.0	434.0
+404.0	434.0
+442.0	434.0
+504.0	321.0
+503.0	353.0
+502.0	386.0
+532.0	418.0
+569.0	418.0
+597.0	388.0
+597.0	358.0
+597.0	326.0
+643.0	342.0
+648.0	375.0
+734.0	326.0
+743.0	357.0
+659.0	134.0
+664.0	168.0
+670.0	198.0
+757.0	116.0
+762.0	154.0
+769.0	187.0
+457.0	119.0
+453.0	151.0
+449.0	181.0
+555.0	129.0
+553.0	163.0
+549.0	192.0
+3
+Mr. Schattman	266.0	61.0
+Whiteboard	585.0	14.0
+Charger	794.0	155.0
+16
+Lilith Kent	26	false		0
+Mekhi Warren	9	false		0
+Sloane Burch	29	false	I want to be close to the teacher, like really close. 	1
+Landmark	near	0
+Gerald Byrd	18	false		0
+Giselle Hunter	13	false		0
+Archer Steele	31	false	I would like to sit at the front of the class with my back facing my enemy. 	1
+Landmark	near	1
+Rylie Curtis	12	true	I want to stay at Table 4. 	0
+Muhammad Doyle	2	false		0
+Annalise Palmer	21	false		0
+Theo Brewer	4	false		0
+Thea Hawkins	33	false	I prefer sitting with my friends (Archer, Gerald & Carolina) because I can't bear unknown people - they are just so annoying.	3
+Student	near	5
+Student	near	3
+Student	near	14
+Victor Daniels	27	false	I'm scared of Mr. Schattman. 	1
+Landmark	away	0
+Ember Baldwin	1	false		0
+Jaiden Goodman	20	false		0
+Carolina Wright	25	false	Can I sit with my friend (Lilith)? They have to tell me more tea!	1
+Student	near	0
+Grayson Waters	23	false	I really don’t care…	0

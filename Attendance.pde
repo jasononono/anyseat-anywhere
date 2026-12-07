@@ -16,9 +16,6 @@ class Attendance {
 
     void snapshot(Classroom room, String file_name) {
         // load the student roster
-        if (!valid_file(file_name)) {
-            return;
-        }
         String[] old_data = loadStrings(file_name);
 
         if (old_data == null || old_data.length == 0) { // if records don't exist, create from scratch

@@ -95,11 +95,11 @@ class Student {
         }
         
         // attendance indicator
-        if (this.attendance == "Present") {
+        if (this.attendance.equals("Present")) {
             fill(col_green0);
-        } else if (this.attendance == "Excused") {
-            fill(col_yellow0); 
-        } else if (this.attendance == "Absent") {
+        } else if (this.attendance.equals("Excused")) {
+            fill(col_yellow1); 
+        } else if (this.attendance.equals("Absent")) {
             fill(col_red0);
         } else {
             fill(0, 0, 0, 0); // this should never happen, but just in case

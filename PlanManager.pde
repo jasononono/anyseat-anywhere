@@ -19,9 +19,6 @@ class PlanManager {
     // Methods
 
     void export_data(Classroom room, String file_name) {
-        if (!valid_file(file_name)) {
-            return;
-        }
         PrintWriter pw = createWriter(file_name);
 
         pw.println(room.seats.size());
@@ -65,9 +62,6 @@ class PlanManager {
     }
 
     void import_data(Classroom room, String file_name) {
-        if (!valid_file(file_name)) {
-            return;
-        }
         String[] lines = loadStrings(file_name);
         if (lines == null) {
             dialogue.show("Seating plan could not be imported.");
@@ -125,6 +119,10 @@ class PlanManager {
                 }
             }
         }
+    }
+    
+    void screenshot(String file_name) {
+        saveFrame(file_name);
     }
 
 

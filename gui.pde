@@ -15,19 +15,35 @@
  */
 
 public void load_plan_clicked(GButton source, GEvent event) { //_CODE_:load_plan_button:614249:
-  plan_manager.import_data(room, "user_data/" + load_plan_entry.getText());
+  String file_name = trim(load_plan_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
+  plan_manager.import_data(room, "user_data/" + file_name);
 } //_CODE_:load_plan_button:614249:
 
 public void save_plan_clicked(GButton source, GEvent event) { //_CODE_:save_plan_button:556429:
-  plan_manager.export_data(room, "user_data/" + save_plan_entry.getText());
+  String file_name = trim(save_plan_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
+  plan_manager.export_data(room, "user_data/" + file_name);
 } //_CODE_:save_plan_button:556429:
 
 public void screenshot_clicked(GButton source, GEvent event) { //_CODE_:screenshot_button:914232:
-  //planManager.screenshot(room, "user_data/" + screenshot_entry.getText());
+  String file_name = trim(screenshot_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
+  plan_manager.screenshot("user_data/" + file_name);
 } //_CODE_:screenshot_button:914232:
 
 public void attendance_clicked(GButton source, GEvent event) { //_CODE_:attendance_button:922540:
-  attendance.snapshot(room, "user_data/" + attendance_entry.getText());
+  String file_name = trim(attendance_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
+  attendance.snapshot(room, "user_data/" + file_name);
 } //_CODE_:attendance_button:922540:
 
 public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_button:653003:
@@ -35,11 +51,19 @@ public void arrange_clicked(GButton source, GEvent event) { //_CODE_:arrange_but
 } //_CODE_:arrange_button:653003:
 
 public void load_names_clicked(GButton source, GEvent event) { //_CODE_:load_names_button:953999:
+  String file_name = trim(load_names_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
   room.load_students("user_data/" + load_names_entry.getText());
 } //_CODE_:load_names_button:953999:
 
 public void load_layout_clicked(GButton source, GEvent event) { //_CODE_:load_layout_button:376224:
-  room.load_layout("user_data/" + load_layout_entry.getText());
+  String file_name = trim(load_layout_entry.getText());
+  if (!valid_file(file_name)) {
+    return;
+  }
+  room.load_layout("user_data/" + file_name);
 } //_CODE_:load_layout_button:376224:
 
 public void ok_clicked(GButton source, GEvent event) { //_CODE_:ok_button:567272:
@@ -86,6 +110,30 @@ public void preferences_clicked(GButton source, GEvent event) { //_CODE_:prefere
     show_toolbar();
   }
 } //_CODE_:preferences_button:935664:
+
+public void credits_clicked(GButton source, GEvent event) { //_CODE_:credits_button:886407:
+  println("credits_button - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:credits_button:886407:
+
+public void name_changed(GTextField source, GEvent event) { //_CODE_:name_entry:538667:
+  if (select_type.equals("Student")) {
+    room.students.get(select_id).set_name(name_entry.getText());
+  } else if (select_type.equals("Landmark")) {
+    room.landmarks.get(select_id).name = name_entry.getText();
+  }
+} //_CODE_:name_entry:538667:
+
+public void attendance_changed(GDropList source, GEvent event) { //_CODE_:attendance_list:330348:
+  room.students.get(select_id).attendance = attendance_list.getSelectedText();
+} //_CODE_:attendance_list:330348:
+
+public void notes_changed(GTextArea source, GEvent event) { //_CODE_:notes_entry:720819:
+  room.students.get(select_id).notes = notes_entry.getText();
+} //_CODE_:notes_entry:720819:
+
+public void anchor_clicked(GCheckbox source, GEvent event) { //_CODE_:anchor_toggle:733478:
+  room.students.get(select_id).toggle_anchor();
+} //_CODE_:anchor_toggle:733478:
 
 
 
@@ -190,6 +238,23 @@ public void createGUI(){
   preferences_button.setText("Add Preferences");
   preferences_button.setLocalColorScheme(GCScheme.YELLOW_SCHEME);
   preferences_button.addEventHandler(this, "preferences_clicked");
+  credits_button = new GButton(this, 1035, 610, 65, 30);
+  credits_button.setText("Credits");
+  credits_button.setLocalColorScheme(GCScheme.PURPLE_SCHEME);
+  credits_button.addEventHandler(this, "credits_clicked");
+  name_entry = new GTextField(this, 1025, 60, 120, 20, G4P.SCROLLBARS_NONE);
+  name_entry.setOpaque(true);
+  name_entry.addEventHandler(this, "name_changed");
+  attendance_list = new GDropList(this, 1025, 120, 90, 80, 3, 10);
+  attendance_list.setItems(loadStrings("list_330348"), 0);
+  attendance_list.addEventHandler(this, "attendance_changed");
+  notes_entry = new GTextArea(this, 910, 370, 280, 120, G4P.SCROLLBARS_NONE);
+  notes_entry.setOpaque(true);
+  notes_entry.addEventHandler(this, "notes_changed");
+  anchor_toggle = new GCheckbox(this, 1025, 100, 120, 20);
+  anchor_toggle.setIconAlign(GAlign.LEFT, GAlign.MIDDLE);
+  anchor_toggle.setOpaque(false);
+  anchor_toggle.addEventHandler(this, "anchor_clicked");
 }
 
 // Variable declarations 
@@ -218,3 +283,8 @@ GButton add_student_button;
 GButton place_seats_button; 
 GButton place_landmarks_button; 
 GButton preferences_button; 
+GButton credits_button; 
+GTextField name_entry; 
+GDropList attendance_list; 
+GTextArea notes_entry; 
+GCheckbox anchor_toggle; 

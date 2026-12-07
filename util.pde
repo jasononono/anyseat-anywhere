@@ -32,11 +32,11 @@ void swap_students(Student st1, Student st2) {
 }
 
 
-String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM._-/";
+String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM._-";
 
 boolean valid_file(String file_name) {
     if (file_name.length() == 0) {
-        dialogue.show("Please provide a file name.");
+        dialogue.show("Please provide a non-empty file name.");
         return false;
     }
     
@@ -72,4 +72,36 @@ void show_toolbar() {
     place_landmarks_button.setText("Place Landmarks");
     place_seats_button.setText("Place Seats");
     preferences_button.setText("Add Preferences");
+}
+
+void hide_info_fields() {
+    name_entry.setVisible(false);
+    anchor_toggle.setVisible(false);
+    attendance_list.setVisible(false);
+    notes_entry.setVisible(false);
+}
+
+void show_info_fields() {
+    if (select_type.equals("Student")) {
+        Student st = room.students.get(select_id); 
+        name_entry.setVisible(true);
+        name_entry.setText(st.name);
+        anchor_toggle.setVisible(true);
+        anchor_toggle.setSelected(st.anchored);
+        attendance_list.setVisible(true);
+        // set the selected item to the appropriate option
+        if (st.attendance.equals("Present")) {
+            attendance_list.setSelected(0);
+        } else if (st.attendance.equals("Excused")) {
+            attendance_list.setSelected(1);
+        } else if (st.attendance.equals("Absent")) {
+            attendance_list.setSelected(2);
+        }
+        notes_entry.setVisible(true);
+        notes_entry.setText(st.notes);
+    } else if (select_type.equals("Landmark")) {
+        Landmark lm = room.landmarks.get(select_id);
+        name_entry.setVisible(true);
+        name_entry.setText(lm.name);
+    }
 }

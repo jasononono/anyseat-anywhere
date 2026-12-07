@@ -103,9 +103,6 @@ class Classroom {
     
     // load classroom layout image
     void load_layout(String file_name) {
-        if (!valid_file(file_name)) {
-            return;
-        }
         classroom_img = loadImage(file_name);
         if (classroom_img == null) {
             dialogue.show("The image could not be loaded.");
@@ -118,9 +115,6 @@ class Classroom {
     }
     
     void load_students(String file_name) {
-        if (!valid_file(file_name)) {
-            return;
-        }
         String[] lines = loadStrings(file_name);
         if (lines == null) {
             dialogue.show("The student names could not be loaded.");

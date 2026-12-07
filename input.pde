@@ -38,6 +38,7 @@ void mouseMoved() {
 
 void mousePressed() {
     PVector mouse = new PVector(mouseX, mouseY);
+    line_start = null;
 
     if (mode.equals("Landmark")) {
         if (room.in_bounds(mouse)) {
@@ -63,6 +64,7 @@ void mousePressed() {
     if (hover_type.equals(select_type) && hover_id == select_id) { // clicked on the same object twice
         select_type = "";
         select_id = -1;
+        hide_info_fields();
         return;
     }
 
@@ -73,11 +75,12 @@ void mousePressed() {
             Student st2 = room.students.get(hover_id);
             if (mode.equals("Default")) { // swap two students
                 swap_students(st, st2);
-            } else { // add a preference
+            } else if (mode.equals("Preference")) { // add a preference
                 st.preferences.add(new Preference(pref_type, st2));
             }
             select_type = "";
             select_id = -1;
+            hide_info_fields();
             return;
         }
         if (hover_type.equals("Seat")) {
@@ -88,6 +91,7 @@ void mousePressed() {
             }
             select_type = "";
             select_id = -1;
+            hide_info_fields();
             return;
         }
         if (hover_type.equals("Landmark")) {
@@ -97,6 +101,7 @@ void mousePressed() {
             }
             select_type = "";
             select_id = -1;
+            hide_info_fields();
             return;
         }
         if (mouse.x < 200) { // clicked on students panel
@@ -106,16 +111,19 @@ void mousePressed() {
             }
             select_type = "";
             select_id = -1;
+            hide_info_fields();
             return;
         }
     }
 
-    if (hover_type.equals("")) { // clicked on empty space
+    if (hover_type.equals("") && room.in_bounds(mouse)) { // clicked on empty space (and not a gui panel)
         select_type = "";
         select_id = -1;
-    } else {
+        hide_info_fields();
+    } else if (!hover_type.equals("")) { // otherwise, if some object is clicked
         select_type = hover_type;
         select_id = hover_id;
+        show_info_fields();
     }
 }
 
@@ -125,12 +133,7 @@ void keyPressed() {
             pref_type = "away";
         }
     } else {
-        if (key == 'a' && mode.equals("Default") && select_type.equals("Student")) {
-            room.students.get(select_id).toggle_anchor();
-            select_type = "";
-            select_id = -1;
-            return;
-        }
+      
     }
 }
 
