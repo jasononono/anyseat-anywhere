@@ -123,3 +123,10 @@ void clear_selected() {
     select_id = -1;
     hide_info_fields();
 }
+
+// clear the current mouse selection
+void clear_selected() {
+    select_type = "";
+    select_id = -1;
+    hide_info_fields();
+}
