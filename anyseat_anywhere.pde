@@ -209,7 +209,7 @@ void drawCredits() {
 // left students panel geometry
 void draw_students_panel() {
     noStroke();
-    fill(col_bg2);
+    fill(col_bg3);
     rect(0, 0, 200, 800);
 
     fill(col_bg1);
@@ -225,7 +225,7 @@ void draw_students_panel() {
 void draw_info_panel() {
     // Panel background
     noStroke();
-    fill(col_bg2);
+    fill(col_bg3);
     rect(900, 0, 300, 600);
     fill(col_bg1);
     rect(903, 0, 297, 600);
@@ -245,7 +245,7 @@ void draw_info_panel() {
     }
     
     // divider line
-    stroke(col_bg3);
+    stroke(col_bg2);
     strokeWeight(2);
     line(915, 460, 1185, 460);
 
@@ -336,7 +336,7 @@ void draw_info_panel() {
 // draw the geometry of the middle tool bar
 void draw_toolbar() {
     noStroke();
-    fill(col_bg2);
+    fill(col_bg3);
     rect(200, 460, 700, 40);
     fill(col_bg1);
     rect(200, 463, 700, 40);
@@ -352,12 +352,12 @@ void draw_toolbar() {
 // draw bottom controls panel geometry
 void draw_gui() {
     noStroke();
-    fill(col_bg2);
+    fill(col_bg3);
     rect(200, 500, 1000, 200);
     fill(col_bg1);
     rect(200, 503, 1000, 200);
 
-    stroke(col_bg3);
+    stroke(col_bg2);
     strokeWeight(2);
     line(490, 510, 490, 640);
     line(795, 510, 795, 640);
