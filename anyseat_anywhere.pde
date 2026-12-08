@@ -245,7 +245,7 @@ void draw_info_panel() {
     }
     
     // divider line
-    stroke(col_bg3);
+    stroke(col_bg2);
     strokeWeight(2);
     line(915, 460, 1185, 460);
 
@@ -357,7 +357,7 @@ void draw_gui() {
     fill(col_bg1);
     rect(200, 503, 1000, 200);
 
-    stroke(col_bg3);
+    stroke(col_bg2);
     strokeWeight(2);
     line(490, 510, 490, 640);
     line(795, 510, 795, 640);
