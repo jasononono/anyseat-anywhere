@@ -36,7 +36,7 @@
 3
 Mr. Schattman	266.0	61.0
 Whiteboard	585.0	14.0
-Charger	794.0	155.0
+Charging Station	794.0	155.0
 16
 Lilith Kent	3	false		0
 Mekhi Warren	6	false		0

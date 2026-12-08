@@ -2,6 +2,7 @@
 Attendance.pde
 
 Attendance class definition
+A collection of functions related to updating attendance records.
 */
 
 
@@ -60,9 +61,10 @@ class Attendance {
         saveStrings(file_name, data.toArray(new String[0]));
     }
     
+    // create the list of names from scratch on a fresh file
     void new_records(Classroom room, String file_name) {
         PrintWriter pw = createWriter(file_name);
-        pw.print("names,");
+        pw.print("names,"); // names heading
         for (Student st : room.students) {
             pw.print(st.name);
             if (st.id != room.students.size()-1) {

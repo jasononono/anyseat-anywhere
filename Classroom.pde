@@ -17,7 +17,7 @@ class Classroom {
     ArrayList<Seat> seats;
     ArrayList<Landmark> landmarks;
     
-    PImage classroom_img;
+    PImage classroom_img; // background image
 
     // Constructors
 
@@ -37,10 +37,10 @@ class Classroom {
             image(this.classroom_img, this.origin.x, this.origin.y);
         }
         for (Seat se : this.seats) {
-            se.draw(255);
+            se.draw(255); // draw with no transparency
         }
         for (Landmark lm : this.landmarks) {
-            lm.draw(255);
+            lm.draw(255); // draw with no transparency
         }
     }
 
@@ -51,7 +51,7 @@ class Classroom {
         }
     } 
 
-
+    // clears all students, seats, and landmarks
     void clear() {
         this.students.clear();
         this.seats.clear();
@@ -70,12 +70,13 @@ class Classroom {
         this.landmarks.add(new Landmark(name, x, y, this.landmarks.size()));
     }
 
+    // checks whether a point on screen is in the classroom window's boundaries
     boolean in_bounds(PVector point) {
         if (point.x < this.origin.x || point.x > this.origin.x + this.size.x) {
-            return false;
+            return false; // x coordinate outside of bounds
         }
         if (point.y < this.origin.y || point.y > this.origin.y + this.size.y) {
-            return false;
+            return false; // y coordinate outside of bounds
         }
         return true;
     }
@@ -84,21 +85,31 @@ class Classroom {
     void unseat_students() {
         for (Student st : this.students) {
             if (st.seat != null && !st.anchored) {
+                // both the seat and the student's status must be changed
                 st.seat.unassign_student();
                 st.unassign_seat();
+            }
+        }
+    }
+
+    // unseat ALL students (including anchored ones)
+    void unseat_all_students() {
+        for (Student st : this.students) {
+            if (st.seat != null) {
+                // both the seat and the student's status must be changed
+                st.seat.unassign_student();
+                st.unassign_seat();
+                if (st.anchored) {
+                    st.toggle_anchor();
+                }
             }
         }
     }
     
     // clear all students
     void clear_students() {
-        for (Student st : this.students) {
-            if (st.seat != null) {
-                st.seat.unassign_student();
-                st.unassign_seat();
-            }
-        }
-        this.students = new ArrayList<Student>();
+        this.unseat_all_students();
+        this.students = new ArrayList<Student>(); // clear the actual array
     }
     
     // load classroom layout image
@@ -109,11 +120,13 @@ class Classroom {
             return;
         }
         
-        // rescale the image to fit inside the classroom screen
+        // rescale the image to fit inside the classroom window
+        // it must fit both vertically and horizontally, so take the minimum required scale factor
         float scale_factor = min(this.size.x / classroom_img.width, this.size.y / classroom_img.height);
         classroom_img.resize(int(classroom_img.width * scale_factor), int(classroom_img.height * scale_factor));
     }
     
+    // clear and load a new list of students from a txt file
     void load_students(String file_name) {
         String[] lines = loadStrings(file_name);
         if (lines == null) {

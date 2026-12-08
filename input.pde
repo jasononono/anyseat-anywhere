@@ -5,36 +5,38 @@ Mouse and keyboard inputs
 */
 
 
+// this function majorily updates what the mouse is hovering over
 void mouseMoved() {
     if (!program_started) {
         return;
     }
     if (mode.equals("Landmark") || mode.equals("Seat")) {
-        return;
+        return; // don't need to check mouse hover in these modes
     }
-    PVector mouse = new PVector(mouseX, mouseY);
-    hover_id = -1;
+    // reset hover every frame
     hover_type = "";
+    hover_id = -1;
+    PVector mouse = new PVector(mouseX, mouseY);
 
     for (Student st : room.students) {
-        if (st.touching(mouse)) {
+        if (st.touching(mouse)) { // if mouse hovers over a student
             hover_type = "Student";
             hover_id = st.id;
-            return;
+            return; // early stop
         }
     }
     for (Seat se : room.seats) {
-        if (se.touching(mouse)) {
+        if (se.touching(mouse)) { // if mouse hovers over a seat
             hover_type = "Seat";
             hover_id = se.id;
-            return;
+            return; // early stop
         }
     }
     for (Landmark lm : room.landmarks) {
-        if (lm.touching(mouse)) {
+        if (lm.touching(mouse)) { // if mouse hovers over a landmark
             hover_type = "Landmark";
             hover_id = lm.id;
-            return;
+            return; // early stop
         }
     }
 }
@@ -43,34 +45,29 @@ void mousePressed() {
     if (!program_started) {
         return;
     }
-    PVector mouse = new PVector(mouseX, mouseY);
-    line_start = null;
+    if (showCredits) { // clicking anywhere hides the credit screen
+        showCredits = false;
+        credits_button.setVisible(true);
+        return;
+    }
 
-    if (mode.equals("Landmark")) {
+    PVector mouse = new PVector(mouseX, mouseY);
+
+    if (mode.equals("Landmark")) { // if the user is placing landmarks, skip all selection logic below
         if (room.in_bounds(mouse)) {
             room.add_landmark("Landmark", int(mouse.x), int(mouse.y));
         }
         return;
     }
-    if (mode.equals("Seat")) {
+    if (mode.equals("Seat")) { // if the user is placing seats, skip all selection logic below
         if (room.in_bounds(mouse)) {
             room.add_seat(int(mouse.x), int(mouse.y));
         }
         return;
     }
-    if (mode.equals("Preference") && select_type.equals("") && hover_type.equals("Student")) { // clicked on the first student in preference mode
-        Student st = room.students.get(hover_id);
-        if (st.seat == null) {
-            line_start = new PVector(st.entry_position.x + st.entry_width/2, st.entry_position.y);
-        } else {
-            line_start = st.seat.position.copy();
-        }
-    }
 
-    if (hover_type.equals(select_type) && hover_id == select_id) { // clicked on the same object twice
-        select_type = "";
-        select_id = -1;
-        hide_info_fields();
+    if (hover_type.equals(select_type) && hover_id == select_id) { // clicked on the same object twice de-selects it
+        clear_selected();
         return;
     }
 
@@ -84,49 +81,41 @@ void mousePressed() {
             } else if (mode.equals("Preference")) { // add a preference
                 st.preferences.add(new Preference(pref_type, st2));
             }
-            select_type = "";
-            select_id = -1;
-            hide_info_fields();
+            clear_selected();
             return;
         }
-        if (hover_type.equals("Seat")) {
+        if (hover_type.equals("Seat")) { // clicked a seat
             Seat se = room.seats.get(hover_id);
             if (mode.equals("Default")) { // assign student to seat
+                // both the student and the seat must receive updates
                 st.assign_seat(se);
                 se.assign_student(st);
             }
-            select_type = "";
-            select_id = -1;
-            hide_info_fields();
+            clear_selected();
             return;
         }
-        if (hover_type.equals("Landmark")) {
+        if (hover_type.equals("Landmark")) { // clicked a landmark
             Landmark lm = room.landmarks.get(hover_id);
-            if (mode.equals("Preference")) {
+            if (mode.equals("Preference")) { // set the landmark as the target of a student's preference
                 st.preferences.add(new Preference(pref_type, lm));
             }
-            select_type = "";
-            select_id = -1;
-            hide_info_fields();
+            clear_selected();
             return;
         }
         if (mouse.x < 200) { // clicked on students panel
             if (st.seat != null && mode.equals("Default")) {
+                // both the student and the seat must receive unassign updates
                 st.seat.unassign_student();
                 st.unassign_seat();
             }
-            select_type = "";
-            select_id = -1;
-            hide_info_fields();
+            clear_selected();
             return;
         }
     }
 
     if (hover_type.equals("") && room.in_bounds(mouse)) { // clicked on empty space (and not a gui panel)
-        select_type = "";
-        select_id = -1;
-        hide_info_fields();
-    } else if (!hover_type.equals("")) { // otherwise, if some object is clicked
+        clear_selected();
+    } else if (!hover_type.equals("")) { // otherwise, if some object is clicked/selected
         select_type = hover_type;
         select_id = hover_id;
         show_info_fields();
@@ -139,7 +128,7 @@ void keyPressed() {
     }
     if (key == CODED) {
         if (keyCode == SHIFT && mode.equals("Preference")) {
-            pref_type = "away";
+            pref_type = "away"; // shift held during preference mode
         }
     }
 }
@@ -150,7 +139,7 @@ void keyReleased() {
     }
     if (key == CODED) {
         if (keyCode == SHIFT && mode.equals("Preference")) {
-            pref_type = "near";
+            pref_type = "near"; // shift unheld during preference mode
         }
     }
 }

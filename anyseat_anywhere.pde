@@ -10,6 +10,10 @@ import g4p_controls.*;
 
 // Global Variables
 
+String VALID_FILE_SYMBOLS = "1234567890qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM._-"; // valid characters in a file name
+float LANDMARK_RADIUS = 7;
+float SEAT_RADIUS = 8;
+
 // preset colour templates: smaller number = lighter gradient
 // bg: background (sand yellow), fg: foreground (navy blue)
 color col_bg0 = color(247, 243, 225);
@@ -39,6 +43,9 @@ PImage logo_img;
 boolean program_started = false;
 int logo_start_frame = 0;
 
+//credits screen variable
+boolean showCredits = false;
+
 // program objects
 Classroom room;
 Arranger arranger;
@@ -55,7 +62,6 @@ int select_id = -1; // id of the object selected
 
 Landmark potential_landmark; // transparent preview during "Landmark" mode
 Seat potential_seat; // transparent preview during "Seat" mode
-PVector line_start; // start position of the "Preference" mode guidance line
 String pref_type = "near"; // type that is currently selected during "Preference" mode
 
 
@@ -153,13 +159,51 @@ void draw() {
         } else {
             stroke(col_red0);
         }
-        if (line_start != null) { // if the line is currently showing
-            line(line_start.x, line_start.y, mouseX, mouseY);          
+        if (select_type.equals("Student")) { // currently selected a student
+            Student st = room.students.get(select_id);
+            if (st.seat == null) { // calculate and draw from the start position of the guidance line
+                line(st.entry_position.x + st.entry_width/2, st.entry_position.y, mouseX, mouseY);  
+            } else {
+                line(st.seat.position.x, st.seat.position.y, mouseX, mouseY);
+            }   
         }
-
     }
 
+    if (showCredits) {
+        drawCredits();
+    }
+    
     dialogue.draw();
+}
+
+// draw the credits box
+void drawCredits() {
+    float w = 380;
+    float h = 210;
+    float x = (width - w) / 2.0;
+    float y = (height - h) / 2.0;
+
+    fill(col_bg1);
+    stroke(col_fg3);
+    strokeWeight(2);
+    rect(x, y, w, h);
+
+    fill(col_fg0);
+    textAlign(CENTER, TOP);
+    textSize(18);
+    text("Credits", x + w / 2.0, y + 18);
+
+    textSize(14);
+    text("Al-Hussain Al-Attas", x + w / 2.0, y + 60);
+    text("Polina Saltevsky", x + w / 2.0, y + 86);
+    text("Jason Liao", x + w / 2.0, y + 112);
+
+    fill(col_fg1);
+    textSize(11);
+    text("Copyright © AnyseatAnywhere™ 2026", x + w / 2.0, y + 160);
+
+    textSize(12);
+    text("(Click anywhere to close)", x + w / 2.0, y + h - 32);
 }
 
 // left students panel geometry
@@ -196,7 +240,7 @@ void draw_info_panel() {
     if (select_type.equals("")) {
         textSize(12);
         fill(col_fg1);
-        text("Select an object to view its details.", 920, 35);
+        text("Select an object to view & edit its details.", 920, 35);
         return;
     }
 
@@ -259,12 +303,13 @@ void draw_info_panel() {
             for (Preference p : st.preferences) {
                 String preference_text = ""; // the message to be displayed per line
 
+                // append preference type
                 if (p.type.equals("near")) {
-                    preference_text = "Near ";
+                    preference_text += "Near ";
                 } else if (p.type.equals("away")) {
-                    preference_text = "Away from ";
+                    preference_text += "Away from ";
                 }
-
+                // append target's name
                 if (p.target.equals("Student")) {
                     preference_text += room.students.get(p.id).name;
                 } else if (p.target.equals("Landmark")) {
@@ -289,6 +334,13 @@ void draw_toolbar() {
     rect(200, 460, 700, 40);
     fill(col_bg1);
     rect(200, 463, 700, 40);
+
+    if (mode.equals("Preference")) {
+        textSize(12);
+        textAlign(LEFT, CENTER);
+        fill(col_fg0);
+        text("Hold SHIFT to assign 'away' preferences", 210, 480);
+    }
 }
 
 // draw bottom controls panel geometry

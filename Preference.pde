@@ -2,6 +2,7 @@
 Preference.pde
 
 Preference class definition
+Used to bundle up the specifics of one preference
 */
 
 
@@ -10,9 +11,9 @@ class Preference {
 
     // Fields
     
-    String target; // {"Student", "Landmark"}
-    String type; // {"near", "away"}
-    int id; // id of the student or landmark
+    String target; // one of {"Student", "Landmark"}
+    String type; // one of {"near", "away"}
+    int id; // id of the target student or landmark
 
     // Constructors
 
@@ -35,10 +36,6 @@ class Preference {
         this.type = t;
         this.id = lm.id;
     }
-
-    // Methods
-
-
 
 
 }
