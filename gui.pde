@@ -71,7 +71,7 @@ public void ok_clicked(GButton source, GEvent event) { //_CODE_:ok_button:567272
 } //_CODE_:ok_button:567272:
 
 public void unseat_clicked(GButton source, GEvent event) { //_CODE_:unseat_button:354649:
-  room.unseat_students();
+  room.unseat_all_students();
 } //_CODE_:unseat_button:354649:
 
 public void add_student_clicked(GButton source, GEvent event) { //_CODE_:add_student_button:639785:
@@ -79,10 +79,11 @@ public void add_student_clicked(GButton source, GEvent event) { //_CODE_:add_stu
 } //_CODE_:add_student_button:639785:
 
 public void place_seats_clicked(GButton source, GEvent event) { //_CODE_:place_seats_button:620996:
+  // set the toolbar mode based on what's currently selected
   if (mode.equals("Default")) {
     mode = "Seat";
     hide_toolbar();
-    place_seats_button.setVisible(true);
+    place_seats_button.setVisible(true); // show cancel button
   } else {
     mode = "Default";
     show_toolbar();
@@ -90,10 +91,11 @@ public void place_seats_clicked(GButton source, GEvent event) { //_CODE_:place_s
 } //_CODE_:place_seats_button:620996:
 
 public void place_landmarks_clicked(GButton source, GEvent event) { //_CODE_:place_landmarks_button:863163:
+  // set the toolbar mode based on what's currently selected
   if (mode.equals("Default")) {
     mode = "Landmark";
     hide_toolbar();
-    place_landmarks_button.setVisible(true);
+    place_landmarks_button.setVisible(true); // show cancel button
   } else {
     mode = "Default";
     show_toolbar();
@@ -101,10 +103,11 @@ public void place_landmarks_clicked(GButton source, GEvent event) { //_CODE_:pla
 } //_CODE_:place_landmarks_button:863163:
 
 public void preferences_clicked(GButton source, GEvent event) { //_CODE_:preferences_button:935664:
+  // set the toolbar mode based on what's currently selected
   if (mode.equals("Default")) {
     mode = "Preference";
     hide_toolbar();
-    preferences_button.setVisible(true);
+    preferences_button.setVisible(true); // show cancel button
   } else {
     mode = "Default";
     show_toolbar();
@@ -112,10 +115,12 @@ public void preferences_clicked(GButton source, GEvent event) { //_CODE_:prefere
 } //_CODE_:preferences_button:935664:
 
 public void credits_clicked(GButton source, GEvent event) { //_CODE_:credits_button:886407:
-  println("credits_button - GButton >> GEvent." + event + " @ " + millis());
+  showCredits = true;
+  credits_button.setVisible(false);
 } //_CODE_:credits_button:886407:
 
 public void name_changed(GTextField source, GEvent event) { //_CODE_:name_entry:538667:
+  // make sure to change the correct object's name field
   if (select_type.equals("Student")) {
     room.students.get(select_id).set_name(name_entry.getText());
   } else if (select_type.equals("Landmark")) {
@@ -134,6 +139,19 @@ public void notes_changed(GTextArea source, GEvent event) { //_CODE_:notes_entry
 public void anchor_clicked(GCheckbox source, GEvent event) { //_CODE_:anchor_toggle:733478:
   room.students.get(select_id).toggle_anchor();
 } //_CODE_:anchor_toggle:733478:
+
+public void delete_clicked(GButton source, GEvent event) { //_CODE_:delete_button:805948:
+  if (select_type.equals("Student")) {
+    room.delete_student(select_id);
+  } else if (select_type.equals("Landmark")) {
+    room.delete_landmark(select_id);
+  } else if (select_type.equals("Seat")) {
+    room.delete_seat(select_id);
+  }
+  clear_selected();
+  hover_type = "";
+  hover_id = -1;
+} //_CODE_:delete_button:805948:
 
 
 
@@ -250,7 +268,7 @@ public void createGUI(){
   attendance_list.setItems(loadStrings("list_330348"), 0);
   attendance_list.setLocalColorScheme(GCScheme.BLUE_SCHEME);
   attendance_list.addEventHandler(this, "attendance_changed");
-  notes_entry = new GTextArea(this, 910, 370, 280, 120, G4P.SCROLLBARS_NONE);
+  notes_entry = new GTextArea(this, 910, 325, 280, 120, G4P.SCROLLBARS_NONE);
   notes_entry.setLocalColorScheme(GCScheme.BLUE_SCHEME);
   notes_entry.setOpaque(true);
   notes_entry.addEventHandler(this, "notes_changed");
@@ -259,6 +277,10 @@ public void createGUI(){
   anchor_toggle.setLocalColorScheme(GCScheme.BLUE_SCHEME);
   anchor_toggle.setOpaque(false);
   anchor_toggle.addEventHandler(this, "anchor_clicked");
+  delete_button = new GButton(this, 915, 467, 110, 30);
+  delete_button.setText("Delete Object");
+  delete_button.setLocalColorScheme(GCScheme.RED_SCHEME);
+  delete_button.addEventHandler(this, "delete_clicked");
 }
 
 // Variable declarations 
@@ -292,3 +314,4 @@ GTextField name_entry;
 GDropList attendance_list; 
 GTextArea notes_entry; 
 GCheckbox anchor_toggle; 
+GButton delete_button; 

@@ -2,6 +2,7 @@
 Arranger.pde
 
 Arranger class definition
+A collection of functions related to the arranging algorithm.
 The arranger will assign students based on the following principles:
     1. all students anchored to a seat will not be moved
     2. the remaining students are then shuffled (assigned in random order)
@@ -73,6 +74,7 @@ class Arranger {
         for (int i = 0; i < available_students.size(); i++) {
             Student st = room.students.get(available_students.get(i));
             Seat se = room.seats.get(available_seats.get(i));
+            // both the seat and the student's status must be changed
             st.assign_seat(se);
             se.assign_student(st);
         }
@@ -117,6 +119,7 @@ class Arranger {
     void apply(Classroom room, IntList arr) {
         for (Student st : room.students) {
             Seat se = room.seats.get(arr.get(st.id));
+            // both the seat and the student's status must be changed
             st.assign_seat(se);
             se.assign_student(st);
         }

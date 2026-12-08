@@ -11,17 +11,17 @@ class Student {
     // Fields
     
     String name;
-    int id;
-    ArrayList<Preference> preferences;
+    int id; // index of the student in Classroom.students
+    ArrayList<Preference> preferences; // list of individual preference items
 
     Seat seat; // the seat that this student occupies
     boolean anchored; // whether student's location cannot be changed by the arranger
 
-    PVector entry_position;
+    PVector entry_position; // topleft corner of the student's entry in the students panel
     float entry_width; // width of the student's entry in the students panel
 
     String attendance; // in {"Present", "Absent"}
-    String notes;
+    String notes; // user-typed notes
 
     // Constructors
 
@@ -33,9 +33,8 @@ class Student {
         this.seat = null; // no assigned seat
         this.anchored = false;
 
-        textSize(12);
         this.entry_position = new PVector(10, 50 + this.id*26);
-        this.entry_width = textWidth(this.name) + 32; // calculate the entry width
+        this.set_name(n); // use this function to calculate the entry width
 
         this.attendance = "Present";
         this.notes = "";
@@ -50,23 +49,25 @@ class Student {
         }
     }
 
-    void draw_nametag(PVector topleft, boolean active) { // if active is true, then the nametag will be drawn as grayed out
+    // draw the rectangular nametag of the student at the specified coordinate
+    void draw_nametag(PVector topleft, boolean active) { // if active is false, then the nametag will be drawn as a grayed out
         // bounding rectangle
         if (active) {
+            // select the correct outline/fill
             if (select_type.equals("Student") && select_id == this.id) {
-                stroke(col_red0);
+                stroke(col_red0); // selected normally
             } else if (hover_type.equals("Student") && hover_id == this.id) {
                 if (select_type.equals("Student")) {
-                    stroke(col_yellow1);
+                    stroke(col_yellow1); // hovered as a target
                 } else {
-                    stroke(col_blue0);
+                    stroke(col_blue0); // hovered normally
                 }
             } else {
-                stroke(col_bg3);
+                stroke(col_bg3); // default
             }
             fill(col_bg2);
         } else {
-            stroke(col_bg3);
+            stroke(col_bg3); // grayed out
             fill(col_bg3);
         }
         strokeWeight(1.5);
@@ -125,22 +126,22 @@ class Student {
     void set_name(String n) {
         this.name = n;
         textSize(12);
-        this.entry_width = textWidth(this.name) + 32; // calculate the entry width
+        this.entry_width = textWidth(this.name) + 32; // calculate the entry width based on the width of the displayed label
     }
 
-    // checks whether a point touches the student's entry/nametag
+    // checks whether a point on screen overlaps with the student's entry/nametag
     boolean touching(PVector point) {
-        PVector topleft;
+        PVector topleft; // choose the correct nametag on screen (the one that is not grayed out)
         if (this.seat == null) {
             topleft = new PVector(this.entry_position.x, this.entry_position.y-12);
         } else {
             topleft = new PVector(this.seat.position.x - this.entry_width/2, this.seat.position.y-12);
         }
         if (point.x < topleft.x || point.x > topleft.x + this.entry_width) {
-            return false;
+            return false; // x coordinate outside of bounds
         }
         if (point.y < topleft.y || point.y > topleft.y+24) {
-            return false;
+            return false; // y coordinate outside of bounds
         }
         return true;
     }
